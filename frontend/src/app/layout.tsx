@@ -55,6 +55,27 @@ export const metadata: Metadata = {
     template: '%s — GSTU CSE',
   },
   description: 'Official website of the Department of Computer Science & Engineering, Gopalganj Science & Technology University.',
+  metadataBase: new URL('https://cse-department-gstu.vercel.app'),
+  openGraph: {
+    type: 'website',
+    siteName: 'GSTU CSE Department',
+    title: 'Department of Computer Science & Engineering — GSTU',
+    description: 'Official website of the Department of CSE, Gopalganj Science & Technology University, Bangladesh.',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'GSTU CSE Department',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'GSTU CSE Department',
+    description: 'Department of Computer Science & Engineering, Gopalganj Science & Technology University.',
+  },
+  keywords: ['GSTU', 'CSE', 'Computer Science', 'Engineering', 'Gopalganj', 'Bangladesh', 'University'],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

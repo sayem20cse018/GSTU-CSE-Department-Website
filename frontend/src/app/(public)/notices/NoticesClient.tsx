@@ -142,6 +142,8 @@ function NoticeRow({ notice: n }: { notice: Notice }) {
   const date      = n.publishedAt ?? n.createdAt;
   const hasFile   = (n.attachments?.length ?? 0) > 0;
   const firstFile = n.attachments?.[0];
+  const [showPdf, setShowPdf] = useState(false);
+  const isPdf = firstFile?.fileType?.includes('pdf') || firstFile?.fileName?.endsWith('.pdf');
 
   return (
     <div className="hover:bg-slate-50 transition-colors" style={{ background: '#fff' }}>
@@ -184,20 +186,35 @@ function NoticeRow({ notice: n }: { notice: Notice }) {
 
           {/* Right — VIEW + DOWNLOAD buttons */}
           <div className="flex flex-col sm:flex-row items-end sm:items-center gap-2 shrink-0">
-            {/* VIEW button — always shown */}
-            <a
-              href={hasFile && firstFile ? firstFile.fileUrl : '#'}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded text-sm font-bold transition hover:opacity-90"
-              style={{ background: '#1565c0', color: '#fff', minWidth: '80px', justifyContent: 'center' }}
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5}
-                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-              </svg>
-              VIEW
-            </a>
+            {/* VIEW button — if PDF, show inline; otherwise open in new tab */}
+            {hasFile && firstFile && (
+              isPdf ? (
+                <button
+                  onClick={() => setShowPdf(v => !v)}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded text-sm font-bold transition hover:opacity-90"
+                  style={{ background: showPdf ? '#0d47a1' : '#1565c0', color: '#fff', minWidth: '80px', justifyContent: 'center' }}
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5}
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                  </svg>
+                  {showPdf ? 'CLOSE' : 'VIEW'}
+                </button>
+              ) : (
+                <a
+                  href={firstFile.fileUrl}
+                  target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded text-sm font-bold transition hover:opacity-90"
+                  style={{ background: '#1565c0', color: '#fff', minWidth: '80px', justifyContent: 'center' }}
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5}
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                  </svg>
+                  VIEW
+                </a>
+              )
+            )}
             {/* DOWNLOAD button — only when file exists */}
             {hasFile && firstFile && (
               <a
@@ -215,6 +232,26 @@ function NoticeRow({ notice: n }: { notice: Notice }) {
           </div>
         </div>
       </div>
+
+      {/* PDF inline preview */}
+      {showPdf && firstFile && (
+        <div className="px-5 pb-4">
+          <div className="border border-slate-200 rounded-xl overflow-hidden" style={{ height: '70vh' }}>
+            <iframe
+              src={`${firstFile.fileUrl}#toolbar=1&navpanes=0`}
+              className="w-full h-full"
+              title={n.title}
+            />
+          </div>
+          <p className="text-xs text-slate-400 mt-2 text-center">
+            Can&apos;t see the PDF?{' '}
+            <a href={firstFile.fileUrl} target="_blank" rel="noopener noreferrer"
+              className="text-blue-600 hover:underline">
+              Open in new tab
+            </a>
+          </p>
+        </div>
+      )}
     </div>
   );
 }
