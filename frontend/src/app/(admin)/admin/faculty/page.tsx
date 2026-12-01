@@ -54,7 +54,8 @@ const EMPTY_AWARD = (): AwardRow => ({ title: '', awardedBy: '', year: new Date(
 const EMPTY_OH    = (): OHRow    => ({ day: 'Saturday', startTime: '10:00', endTime: '12:00' });
 
 const EMPTY = {
-  name:'', title:'Dr.', designation:'Lecturer', email:'', phone:'', photo:'',
+  name:'', title:'' as string, designation:'Lecturer', email:'', phone:'', photo:'',
+  slug:'',
   shortBio:'', fullBio:'', officeRoom:'', researchInterests:'',
   googleScholarUrl:'', linkedinUrl:'', researchGateUrl:'',
   orcidId:'', websiteUrl:'', isActive:true, sortOrder:0, staffType:'faculty' as StaffType,
@@ -68,7 +69,7 @@ interface FacultyMember {
   phone?:string; photo?:string; shortBio?:string; fullBio?:string; officeRoom?:string;
   researchInterests:string[]; googleScholarUrl?:string; linkedinUrl?:string;
   researchGateUrl?:string; orcidId?:string; websiteUrl?:string;
-  isActive:boolean; sortOrder:number;
+  isActive:boolean; sortOrder:number; slug?:string;
   staffType:string; employmentStatus:string;
   joinedAt?:string; chairmanFrom?:string; chairmanTo?:string;
   leadershipRole?:string; isCurrentChairman?:boolean;
@@ -158,6 +159,17 @@ export default function PeoplePage() {
 
   const F = (k: keyof typeof EMPTY, v: unknown) => setForm(p => ({ ...p, [k]: v }));
 
+  /** Convert a name to a URL-friendly slug, e.g. "Dr. Mohammad Rahman" → "mohammad-rahman" */
+  function toSlug(name: string, title: string): string {
+    const withoutTitle = name.replace(/^(dr|prof|mr|ms|md|mst|engr|ar)\.?\s+/i, '').trim();
+    return withoutTitle
+      .toLowerCase()
+      .replace(/[^\w\s-]/g, '')
+      .trim()
+      .replace(/\s+/g, '-')
+      .replace(/-+/g, '-');
+  }
+
   function openNew() {
     setEditing(null);
     // When adding from Ex Chairman sub-filter: pre-set leadershipRole=former_chairman
@@ -173,8 +185,9 @@ export default function PeoplePage() {
   function openEdit(m: FacultyMember) {
     setEditing(m);
     setForm({
-      name: m.name, title: m.title ?? 'Dr.', designation: m.designation,
+      name: m.name, title: m.title ?? '', designation: m.designation,
       email: m.email, phone: m.phone ?? '', photo: m.photo ?? '',
+      slug: m.slug ?? '',
       shortBio: m.shortBio ?? '', fullBio: m.fullBio ?? '', officeRoom: m.officeRoom ?? '',
       researchInterests: (m.researchInterests ?? []).join(', '),
       googleScholarUrl: m.googleScholarUrl ?? '', linkedinUrl: m.linkedinUrl ?? '',
@@ -187,8 +200,7 @@ export default function PeoplePage() {
       chairmanTo: m.chairmanTo ? m.chairmanTo.slice(0,10) : '',
       leadershipRole: m.leadershipRole ?? '',
       isCurrentChairman: m.isCurrentChairman ?? false,
-    });
-    setEduRows((m.education ?? []).map(e => ({ ...e, year: e.year ?? new Date().getFullYear() })));
+    });    setEduRows((m.education ?? []).map(e => ({ ...e, year: e.year ?? new Date().getFullYear() })));
     setPubRows((m.publications ?? []).map(p => ({
       title: p.title ?? '', authors: p.authors ?? '', venue: p.venue ?? '',
       year: p.year ?? new Date().getFullYear(), type: p.type ?? 'journal',
@@ -223,7 +235,7 @@ export default function PeoplePage() {
       const optionalFields = [
         'title','phone','photo','shortBio','fullBio','officeRoom',
         'designation','googleScholarUrl','linkedinUrl','researchGateUrl',
-        'orcidId','websiteUrl','joinedAt',
+        'orcidId','websiteUrl','joinedAt','slug',
       ] as const;
       for (const k of optionalFields) {
         const v = form[k];
@@ -434,7 +446,11 @@ export default function PeoplePage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-semibold text-slate-700 mb-1.5">Full Name *</label>
-                  <input value={form.name} onChange={e=>F('name',e.target.value)} placeholder="Dr. Mohammad Rahman" className={iCls}/>
+                  <input value={form.name} onChange={e => {
+                    F('name', e.target.value);
+                    // Auto-generate slug only when adding new (not editing)
+                    if (!editing) F('slug', toSlug(e.target.value, form.title));
+                  }} placeholder="Mohammad Rahman" className={iCls}/>
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1.5">Email</label>
@@ -448,7 +464,9 @@ export default function PeoplePage() {
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1.5">Title</label>
                     <select value={form.title} onChange={e=>F('title',e.target.value)} className={iCls}>
-                      {['Dr.','Prof.','Mr.','Ms.','Engr.'].map(t=><option key={t}>{t}</option>)}
+                      {['', 'Dr.', 'Prof.', 'Mr.', 'Ms.', 'Md.', 'Mst.', 'Engr.', 'Ar.'].map(t=>(
+                        <option key={t} value={t}>{t === '' ? '— None —' : t}</option>
+                      ))}
                     </select>
                   </div>
                 )}
@@ -503,6 +521,18 @@ export default function PeoplePage() {
                       <input type="url" value={form.websiteUrl} onChange={e=>F('websiteUrl',e.target.value)} placeholder="https://" className={iCls}/></div>
                     <div><label className="block text-xs font-semibold text-slate-700 mb-1.5">Joining Date</label>
                       <input type="date" value={form.joinedAt} onChange={e=>F('joinedAt',e.target.value)} className={iCls}/></div>
+                    <div className="sm:col-span-2">
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Profile URL Slug
+                        <span className="ml-2 text-[10px] font-normal text-slate-400">(auto-generated from name — edit if needed)</span>
+                      </label>
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs text-slate-400 shrink-0">/faculty/</span>
+                        <input value={form.slug} onChange={e=>F('slug',e.target.value.toLowerCase().replace(/[^\w-]/g,''))}
+                          placeholder="mohammad-rahman"
+                          className={iCls}/>
+                      </div>
+                    </div>
                   </div>
                 </>
               )}

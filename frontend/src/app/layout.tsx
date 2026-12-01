@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono, Oswald, Montserrat, Noto_Sans_Bengali } from 'next/font/google';
+import { Suspense } from 'react';
 import './globals.css';
 import { AuthProvider }        from '@/context/AuthContext';
 import { StudentAuthProvider } from '@/context/StudentAuthContext';
 import { ThemeProvider }       from '@/context/ThemeContext';
 import { LanguageProvider }    from '@/context/LanguageContext';
+import TopProgressBar          from '@/components/ui/TopProgressBar';
 
 const inter = Inter({
   variable: '--font-inter',
@@ -64,6 +66,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <StudentAuthProvider>
             <ThemeProvider>
               <LanguageProvider>
+                <Suspense fallback={null}>
+                  <TopProgressBar />
+                </Suspense>
                 {children}
               </LanguageProvider>
             </ThemeProvider>
