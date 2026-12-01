@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import SectionHero from '@/components/academics/SectionHero';
+import ContactForm from '@/components/ui/ContactForm';
 import { fetchSettings, SETTINGS_FALLBACK } from '@/lib/api/settings';
 import { SITE } from '@/constants';
 
@@ -62,53 +63,11 @@ export default async function ContactPage() {
               </div>
             </div>
 
-            {/* Contact form — mailto fallback (no backend email endpoint) */}
+            {/* Contact form — with success state */}
             <div className="lg:col-span-3">
               <div className="bg-white border border-slate-200 rounded-2xl p-8 shadow-sm">
                 <h2 className="text-xl font-bold text-slate-900 mb-6">Send us a Message</h2>
-                <p className="text-sm text-slate-500 mb-4">
-                  Use the form below to send us an email. Your message will open in your default mail app.
-                </p>
-                <form
-                  action={`mailto:${s.email || SITE.email}`}
-                  method="POST"
-                  encType="text/plain"
-                  className="space-y-4"
-                >
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {[
-                      { label: 'Full Name *', key: 'name', type: 'text', placeholder: 'Your full name' },
-                      { label: 'Email Address *', key: 'email', type: 'email', placeholder: 'your@email.com' },
-                    ].map(f => (
-                      <div key={f.key}>
-                        <label className="block text-sm font-medium text-slate-700 mb-1">{f.label}</label>
-                        <input required type={f.type} name={f.key}
-                          placeholder={f.placeholder}
-                          className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm
-                                     focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition" />
-                      </div>
-                    ))}
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1">Subject *</label>
-                    <input required type="text" name="subject"
-                      placeholder="What is your enquiry about?"
-                      className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm
-                                 focus:outline-none focus:ring-2 focus:ring-green-500 transition" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1">Message *</label>
-                    <textarea required rows={5} name="message"
-                      placeholder="Write your message here…"
-                      className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm
-                                 focus:outline-none focus:ring-2 focus:ring-green-500 transition resize-none" />
-                  </div>
-                  <button type="submit"
-                    className="w-full py-3 text-sm font-bold text-white rounded-xl transition"
-                    style={{ background: 'linear-gradient(135deg,#166534,#15803d)' }}>
-                    Send Message
-                  </button>
-                </form>
+                <ContactForm email={s.email || SITE.email} />
               </div>
             </div>
           </div>
