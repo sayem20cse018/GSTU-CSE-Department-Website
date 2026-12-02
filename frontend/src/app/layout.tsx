@@ -45,7 +45,7 @@ const notoSansBengali = Noto_Sans_Bengali({
   subsets: ['bengali'],
   display: 'swap',
   weight: ['400', '500', '600', '700'],
-  preload: true,   // preload so Bengali text renders immediately without FOUT
+  preload: false,          // false — Vercel build network issue with Bengali font preload
   adjustFontFallback: false,
 });
 
