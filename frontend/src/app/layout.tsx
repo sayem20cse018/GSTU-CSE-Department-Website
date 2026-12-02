@@ -30,6 +30,7 @@ const oswald = Oswald({
   subsets: ['latin'],
   display: 'swap',
   weight: ['400', '500', '600', '700'],
+  preload: false,
 });
 
 const montserrat = Montserrat({
@@ -37,6 +38,7 @@ const montserrat = Montserrat({
   subsets: ['latin'],
   display: 'swap',
   weight: ['400', '500', '600', '700', '800'],
+  preload: false,
 });
 
 // Noto Sans Bengali — auto-applied to all Bengali text via CSS unicode-range
