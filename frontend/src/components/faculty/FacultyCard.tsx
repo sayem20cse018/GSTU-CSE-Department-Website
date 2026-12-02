@@ -1,7 +1,11 @@
 /**
  * GSTU CSE — Faculty Profile Card
- * Pure Server Component — hover via CSS .fc-card in globals.css
- * Design: white card, portrait photo, name/desig/email, green corners, View Profile
+ * Exact reference image recreation:
+ *  - Thick green rounded border (4px)
+ *  - Left side: 2 green parallelogram chevrons
+ *  - Right side: 2 green parallelogram chevrons (mirror)
+ *  - Photo: full portrait, completely clean
+ *  - Bottom white: Name bold, Designation, Email
  */
 import Link from 'next/link';
 import { getInitials, profileHref, AVATAR_GRADIENTS, type FacultyMember } from '@/lib/faculty/shared';
@@ -23,14 +27,44 @@ export default function FacultyCard({ member, index, badge, badgeColor, roleLabe
   return (
     <Link href={href} className="fc-card" aria-label={`View profile of ${member.name}`}>
 
-      {/* Top-left green corner triangle */}
-      <div aria-hidden="true" className="fc-corner-tl" />
-
-      {/* Bottom-right green corner triangle */}
-      <div aria-hidden="true" className="fc-corner-br" />
-
-      {/* PHOTO */}
+      {/* PHOTO area */}
       <div className="fc-photo">
+
+        {/* ── LEFT side chevrons ── */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 36 120"
+          style={{
+            position: 'absolute', left: 0, top: '50%',
+            transform: 'translateY(-50%)',
+            width: 36, height: '55%',
+            zIndex: 3, pointerEvents: 'none',
+          }}
+        >
+          {/* Big chevron */}
+          <polygon points="36,0 10,30 36,60" fill="#16a34a" opacity="1"/>
+          {/* Small chevron below */}
+          <polygon points="36,65 16,88 36,110" fill="#16a34a" opacity="0.7"/>
+        </svg>
+
+        {/* ── RIGHT side chevrons ── */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 36 120"
+          style={{
+            position: 'absolute', right: 0, top: '50%',
+            transform: 'translateY(-50%) scaleX(-1)',
+            width: 36, height: '55%',
+            zIndex: 3, pointerEvents: 'none',
+          }}
+        >
+          {/* Big chevron */}
+          <polygon points="36,0 10,30 36,60" fill="#16a34a" opacity="1"/>
+          {/* Small chevron below */}
+          <polygon points="36,65 16,88 36,110" fill="#16a34a" opacity="0.7"/>
+        </svg>
+
+        {/* PHOTO — z:1, face completely clean */}
         {member.photo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -49,6 +83,7 @@ export default function FacultyCard({ member, index, badge, badgeColor, roleLabe
             </span>
           </div>
         )}
+
         {badge && (
           <div className="fc-badge" style={{ background: (badgeColor ?? '#d97706') + 'ee' }}>
             {badge}
@@ -56,15 +91,13 @@ export default function FacultyCard({ member, index, badge, badgeColor, roleLabe
         )}
       </div>
 
-      {/* INFO — no icons */}
+      {/* INFO bottom */}
       <div className="fc-info">
         <p className="fc-name">{displayName}</p>
         <p className="fc-desig">
           {roleLabel ? `${roleLabel} · ${member.designation}` : member.designation}
         </p>
-        {showEmail && (
-          <p className="fc-email">{member.email}</p>
-        )}
+        {showEmail && <p className="fc-email">{member.email}</p>}
         <div className="fc-btn">View Profile</div>
       </div>
 
