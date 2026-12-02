@@ -233,13 +233,24 @@ export default function PeoplePage() {
 
       // Other optional fields — skip only if genuinely empty
       const optionalFields = [
-        'title','phone','photo','shortBio','fullBio','officeRoom',
+        'phone','photo','shortBio','fullBio','officeRoom',
         'designation','googleScholarUrl','linkedinUrl','researchGateUrl',
-        'orcidId','websiteUrl','joinedAt','slug',
+        'orcidId','websiteUrl','joinedAt',
       ] as const;
       for (const k of optionalFields) {
         const v = form[k];
         if (v !== '' && v !== null && v !== undefined) payload[k] = v;
+      }
+
+      // title: always send — empty string means "no title" (None)
+      payload.title = form.title.trim();
+
+      // slug: send if non-empty, strip to URL-safe
+      if (form.slug.trim()) {
+        payload.slug = form.slug.trim().toLowerCase().replace(/[^\w-]/g, '').replace(/-+/g, '-');
+      } else {
+        // Explicitly set null to clear any existing slug
+        payload.slug = null;
       }
 
       // Research interests

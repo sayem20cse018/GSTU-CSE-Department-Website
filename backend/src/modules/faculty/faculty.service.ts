@@ -106,6 +106,8 @@ export class FacultyService {
         isCurrentChairman: bool(d.isCurrentChairman, false),
         ...(d.chairmanFrom  ? { chairmanFrom: new Date(str(d.chairmanFrom))  } : {}),
         ...(d.chairmanTo    ? { chairmanTo:   new Date(str(d.chairmanTo))    } : {}),
+        // slug — only set if non-empty (must be unique)
+        ...(d.slug && str(d.slug) ? { slug: str(d.slug).toLowerCase().replace(/[^\w-]/g, '').replace(/-+/g, '-') } : {}),
       } as any,
       include: FACULTY_INCLUDE,
     });
@@ -125,6 +127,18 @@ export class FacultyService {
       if (v === undefined || typeof v === 'function') continue;
       if (['education','publications','awards','officeHours'].includes(k)) continue;
       update[k] = typeof v === 'string' ? safeStr(v) : v;
+    }
+    // Sanitize slug if provided — ensure URL-safe, set null if empty
+    if ('slug' in update) {
+      const rawSlug = update.slug;
+      if (!rawSlug) {
+        update.slug = null;
+      } else {
+        update.slug = String(rawSlug).toLowerCase()
+          .replace(/[^\w-]/g, '')
+          .replace(/-+/g, '-')
+          .replace(/^-|-$/g, '') || null;
+      }
     }
 
     const education    = d.education    !== undefined ? safeArr(d.education)    : null;
