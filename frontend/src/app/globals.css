@@ -269,7 +269,7 @@ body {
     border-radius: 18px;
     border: 4px solid #16a34a;
     box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-    overflow: hidden;
+    overflow: visible;   /* allow SVG chevrons to bleed outside */
     text-decoration: none;
     position: relative;
     transition: transform 0.22s ease, box-shadow 0.22s ease;
@@ -285,9 +285,10 @@ body {
     position: relative;
     width: 100%;
     aspect-ratio: 3 / 3.4;
-    overflow: hidden;
+    overflow: hidden;      /* clip photo within rounded area */
     background: #fff;
     flex-shrink: 0;
+    border-radius: 14px 14px 0 0;  /* match card top radius */
   }
   .fc-photo__img {
     position: absolute; inset: 0;
