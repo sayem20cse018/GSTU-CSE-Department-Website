@@ -266,9 +266,9 @@ body {
     flex-direction: column;
     height: 100%;
     background: #fff;
-    border-radius: 24px;
-    border: 5px solid #006400;
-    box-shadow: 0 4px 20px rgba(0,100,0,0.15);
+    border-radius: 20px;
+    border: 4px solid #006400;
+    box-shadow: 0 4px 16px rgba(0,100,0,0.12);
     overflow: visible;
     text-decoration: none;
     position: relative;
@@ -276,23 +276,21 @@ body {
   }
   .fc-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 16px 40px rgba(0,100,0,0.22);
+    box-shadow: 0 16px 36px rgba(0,100,0,0.20);
   }
   .fc-corner-tl { display: none; }
   .fc-corner-br { display: none; }
 
-  /* Photo wrapper — clips image, inner green ring */
+  /* Photo — single thin green border, no double ring, no swirl */
   .fc-photo {
     position: relative;
-    width: calc(100% - 20px);
-    margin: 10px auto 0;
+    width: 100%;
     aspect-ratio: 3 / 3.4;
     overflow: hidden;
     background: #f5f5f5;
     flex-shrink: 0;
-    border-radius: 16px;
-    border: 3px solid #22c55e;
-    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #22c55e;
+    border-radius: 15px 15px 0 0;
+    border-bottom: 2px solid #006400;
   }
   .fc-photo__img {
     position: absolute; inset: 0;
@@ -313,44 +311,47 @@ body {
     letter-spacing: .08em; text-transform: uppercase;
   }
 
-  /* Info section — centered text */
+  /* Info section */
   .fc-info {
-    padding: 12px 10px 14px;
+    padding: 10px 10px 12px;
     display: flex; flex-direction: column;
     align-items: center;
-    gap: 2px; flex: 1;
+    gap: 3px; flex: 1;
     background: #fff;
-    border-radius: 0 0 18px 18px;
+    border-radius: 0 0 15px 15px;
     text-align: center;
   }
   .fc-name {
-    font-size: 0.82rem; font-weight: 800; color: #006400;
+    font-size: 0.85rem; font-weight: 800; color: #006400;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     width: 100%;
     line-height: 1.4; margin: 0;
-    text-align: center;
   }
   .fc-desig {
     font-size: 0.70rem; font-weight: 500; color: #374151;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     width: 100%;
     line-height: 1.3; margin: 0;
-    text-align: center;
   }
   .fc-email {
-    font-size: 0.63rem; color: #6b7280;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    font-size: 0.63rem; color: #4b5563;
     width: 100%;
+    overflow: hidden;
     line-height: 1.3; margin: 0;
-    text-align: center;
+  }
+  .fc-email span {
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .fc-btn {
-    display: block; text-align: center;
-    padding: 6px 16px; border-radius: 8px;
-    font-size: 0.70rem; font-weight: 700; color: #fff;
+    display: block; width: 100%;
+    text-align: center;
+    padding: 7px 0; border-radius: 10px;
+    font-size: 0.72rem; font-weight: 700; color: #fff;
     background: #006400;
     margin-top: 8px;
     transition: background 0.2s;
+    box-sizing: border-box;
   }
   .fc-card:hover .fc-btn { background: #004d00; }
 }

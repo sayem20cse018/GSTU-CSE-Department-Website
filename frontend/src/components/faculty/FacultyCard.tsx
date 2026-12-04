@@ -1,11 +1,11 @@
 /**
  * GSTU CSE — Faculty Profile Card
- * Exact reference image:
- *  - Thick dark green outer border (#006400), rounded 24px
- *  - Green swirl/leaf shape at top-left corner
- *  - Green swirl/leaf shape at bottom-right corner (mirror)
- *  - Photo: rounded inner frame with thin green ring, face clean
- *  - Bottom: Name bold dark green (centered), Designation, Email, View Profile
+ * Exact reference image (latest):
+ *  - Thick dark-green outer border #006400, rounded 20px
+ *  - Left side: 3 green parallelogram shapes with white gaps
+ *  - Right side: exact mirror
+ *  - Photo: single thin green separator line at bottom only, clean face
+ *  - Bottom: Name bold dark-green (centered), Designation, Email+icon, View Profile full-width
  */
 import Link from 'next/link';
 import { getInitials, profileHref, AVATAR_GRADIENTS, type FacultyMember } from '@/lib/faculty/shared';
@@ -18,68 +18,61 @@ interface Props {
   roleLabel?: string;
 }
 
-/** Top-left green swirl — matches reference image corner decoration */
-function SwirlTopLeft() {
+/**
+ * Left side decoration — 3 parallelogram blocks with white gaps between them.
+ * Positioned to overlap the left border of the card.
+ */
+function DecoLeft() {
   return (
     <svg
       aria-hidden="true"
-      viewBox="0 0 110 110"
+      viewBox="0 0 28 200"
       xmlns="http://www.w3.org/2000/svg"
       style={{
         position: 'absolute',
-        top: -2,
-        left: -2,
-        width: 110,
-        height: 110,
-        zIndex: 5,
+        left: -6,
+        top: '10%',
+        width: 28,
+        height: '65%',
+        zIndex: 10,
         pointerEvents: 'none',
         overflow: 'visible',
       }}
     >
-      {/* Outer large leaf */}
-      <path
-        d="M0 0 Q0 60 55 110 Q20 80 0 0Z"
-        fill="#22c55e"
-        opacity="0.85"
-      />
-      {/* Inner smaller leaf */}
-      <path
-        d="M0 0 Q0 38 38 76 Q14 50 0 0Z"
-        fill="#16a34a"
-        opacity="0.9"
-      />
-      {/* Bright highlight */}
-      <path
-        d="M0 0 Q0 20 20 40 Q8 24 0 0Z"
-        fill="#4ade80"
-        opacity="0.7"
-      />
+      {/* Top block — largest */}
+      <polygon points="0,0 28,8 28,72 0,64" fill="#006400"/>
+      {/* Gap: 10px */}
+      {/* Middle block */}
+      <polygon points="0,82 28,88 28,130 0,124" fill="#006400"/>
+      {/* Gap: 8px */}
+      {/* Bottom block — smallest */}
+      <polygon points="0,138 28,143 28,170 0,165" fill="#006400" opacity="0.75"/>
     </svg>
   );
 }
 
-/** Bottom-right green swirl — mirror of top-left */
-function SwirlBottomRight({ cardH }: { cardH?: number }) {
+/** Right side — exact mirror of left */
+function DecoRight() {
   return (
     <svg
       aria-hidden="true"
-      viewBox="0 0 110 110"
+      viewBox="0 0 28 200"
       xmlns="http://www.w3.org/2000/svg"
       style={{
         position: 'absolute',
-        bottom: -2,
-        right: -2,
-        width: 110,
-        height: 110,
-        zIndex: 5,
+        right: -6,
+        top: '10%',
+        width: 28,
+        height: '65%',
+        zIndex: 10,
         pointerEvents: 'none',
         overflow: 'visible',
-        transform: 'rotate(180deg)',
+        transform: 'scaleX(-1)',
       }}
     >
-      <path d="M0 0 Q0 60 55 110 Q20 80 0 0Z" fill="#22c55e" opacity="0.85"/>
-      <path d="M0 0 Q0 38 38 76 Q14 50 0 0Z" fill="#16a34a" opacity="0.9"/>
-      <path d="M0 0 Q0 20 20 40 Q8 24 0 0Z" fill="#4ade80" opacity="0.7"/>
+      <polygon points="0,0 28,8 28,72 0,64" fill="#006400"/>
+      <polygon points="0,82 28,88 28,130 0,124" fill="#006400"/>
+      <polygon points="0,138 28,143 28,170 0,165" fill="#006400" opacity="0.75"/>
     </svg>
   );
 }
@@ -93,11 +86,11 @@ export default function FacultyCard({ member, index, badge, badgeColor, roleLabe
   return (
     <Link href={href} className="fc-card" aria-label={`View profile of ${member.name}`}>
 
-      {/* Corner swirl decorations */}
-      <SwirlTopLeft />
-      <SwirlBottomRight />
+      {/* Side decorations */}
+      <DecoLeft />
+      <DecoRight />
 
-      {/* Photo — inner frame with thin green ring, face clean */}
+      {/* Photo — clean, single green separator at bottom */}
       <div className="fc-photo">
         {member.photo ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -124,13 +117,29 @@ export default function FacultyCard({ member, index, badge, badgeColor, roleLabe
         )}
       </div>
 
-      {/* Info — centered */}
+      {/* Info section */}
       <div className="fc-info">
+        {/* Name */}
         <p className="fc-name">{displayName}</p>
+
+        {/* Designation + roleLabel */}
         <p className="fc-desig">
           {roleLabel ? `${roleLabel} · ${member.designation}` : member.designation}
         </p>
-        {showEmail && <p className="fc-email">{member.email}</p>}
+
+        {/* Email with envelope icon */}
+        {showEmail && (
+          <div className="fc-email">
+            {/* envelope icon */}
+            <svg width="12" height="10" viewBox="0 0 24 20" fill="none" stroke="#006400" strokeWidth="2" style={{ flexShrink: 0 }}>
+              <rect x="1" y="1" width="22" height="18" rx="3" ry="3"/>
+              <polyline points="1,1 12,13 23,1"/>
+            </svg>
+            <span>{member.email}</span>
+          </div>
+        )}
+
+        {/* View Profile — full width */}
         <div className="fc-btn">View Profile</div>
       </div>
 
