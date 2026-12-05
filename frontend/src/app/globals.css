@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* ─── Noto Sans Bengali — professional rendering ────────────────────────────── */
+/* â”€â”€â”€ Noto Sans Bengali â€” professional rendering â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 /* Font-face with unicode-range = browser only downloads Bengali font for Bengali chars */
 @font-face {
   font-family: 'Noto Sans Bengali Local';
@@ -9,7 +9,7 @@
   font-display: swap;
 }
 
-/* Base font stack — Inter for Latin, Noto Sans Bengali only for Bengali codepoints */
+/* Base font stack â€” Inter for Latin, Noto Sans Bengali only for Bengali codepoints */
 * {
   font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
                BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
@@ -27,7 +27,7 @@
   letter-spacing: 0.01em;
 }
 
-/* ─── CSS custom properties ─────────────────────────────────────────────────── */
+/* â”€â”€â”€ CSS custom properties â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 :root {
   --brand-primary:   #1d4ed8;
   --brand-dark:      #1e3a5f;
@@ -37,7 +37,7 @@
   --surface:         #f8fafc;
   --border:          #e2e8f0;
 
-  /* ── Admin panel variables (driven by ThemeContext) ─────────────────────── */
+  /* â”€â”€ Admin panel variables (driven by ThemeContext) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
   --admin-bg:          #f1f5f9;
   --admin-content-bg:  #f1f5f9;
   --admin-sidebar-bg:  #111827;
@@ -52,7 +52,7 @@
   --admin-input-bg:    #ffffff;
 }
 
-/* Dark mode — activated by .dark on <html> */
+/* Dark mode â€” activated by .dark on <html> */
 html.dark {
   --bg-base:   #0f172a;
   --text-base: #f1f5f9;
@@ -96,7 +96,7 @@ html.dark input, html.dark select, html.dark textarea {
   border-color: #475569 !important;
 }
 
-/* ─── Base styles ────────────────────────────────────────────────────────────── */
+/* â”€â”€â”€ Base styles â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 html { scroll-behavior: smooth; }
 
 body {
@@ -111,23 +111,23 @@ body {
   padding: 0;
 }
 
-/* ─── Focus ring ─────────────────────────────────────────────────────────────── */
+/* â”€â”€â”€ Focus ring â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 :focus-visible {
   outline: 2px solid var(--brand-primary);
   outline-offset: 2px;
 }
 
-/* ─── Scrollbar (Webkit) ─────────────────────────────────────────────────────── */
+/* â”€â”€â”€ Scrollbar (Webkit) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
 
-/* ─── Utility: section spacing ───────────────────────────────────────────────── */
+/* â”€â”€â”€ Utility: section spacing â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .section-py { padding-top: 4rem; padding-bottom: 4rem; }
 @media (min-width: 768px)  { .section-py { padding-top: 5rem; padding-bottom: 5rem; } }
 @media (min-width: 1024px) { .section-py { padding-top: 6rem; padding-bottom: 6rem; } }
 
-/* ─── Faculty Card — wrapped in @layer components for Tailwind v4 ────────────── */
+/* â”€â”€â”€ Faculty Card â€” wrapped in @layer components for Tailwind v4 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @layer components {
   .fcard {
     display: flex;
@@ -259,7 +259,7 @@ body {
   .fcard__email-link:hover .fcard__email { color: #16a34a; }
 }
 
-/* ─── Faculty Card v2 (.fc-*) — reference image design ──────────────────────── */
+/* â”€â”€â”€ Faculty Card v2 (.fc-*) â€” reference image design â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @layer components {
   .fc-card {
     display: flex;
@@ -281,7 +281,7 @@ body {
   .fc-corner-tl { display: none; }
   .fc-corner-br { display: none; }
 
-  /* Photo — single thin green border, no double ring, no swirl */
+  /* Photo â€” single thin green border, no double ring, no swirl */
   .fc-photo {
     position: relative;
     width: 100%;
@@ -356,166 +356,49 @@ body {
   .fc-card:hover .fc-btn { background: #004d00; }
 }
 
-/* ─── Faculty List Page — Featured + Regular cards ───────────────────────────── */
+/* --- Faculty Directory BRACU style --- */
 @layer components {
-  /* Featured card — Dean/Chairman */
-  .fl-featured {
-    display: flex;
-    background: #fff;
-    border: 1px solid #d1fae5;
-    border-left: 4px solid #006400;
-    border-radius: 10px;
-    overflow: hidden;
-    text-decoration: none;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  .fl-feat {
+    background: #fff; border: 1px solid #dee2e6; border-radius: 8px;
+    overflow: hidden; text-decoration: none; display: flex; flex-direction: column;
     transition: transform 0.2s, box-shadow 0.2s;
     font-family: var(--font-inter), system-ui, sans-serif;
-    min-height: 160px;
   }
-  .fl-featured:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0,100,0,0.14);
-    border-left-color: #004d00;
-  }
-  .fl-featured-photo {
-    width: 140px;
-    flex-shrink: 0;
-    background: #f8fafc;
-    overflow: hidden;
-  }
-  .fl-featured-photo img {
-    width: 100%; height: 100%;
-    object-fit: contain;
-    object-position: center top;
-    display: block;
-  }
-  .fl-featured-info {
-    flex: 1;
-    padding: 14px 14px 12px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 3px;
-    min-width: 0;
-  }
-  .fl-featured-name {
-    font-weight: 800;
-    color: #006400;
-    font-size: 0.88rem;
-    line-height: 1.35;
-    margin: 0;
-    word-break: break-word;
-    font-family: var(--font-inter), system-ui, sans-serif;
-  }
-  .fl-featured-badge {
-    display: inline-block;
-    background: #dcfce7;
-    color: #006400;
-    font-size: 0.65rem;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 4px;
-    width: fit-content;
-    margin: 1px 0;
-    font-family: var(--font-inter), system-ui, sans-serif;
-  }
-  .fl-featured-desig {
-    font-size: 0.72rem;
-    color: #374151;
-    margin: 0;
-    font-family: var(--font-inter), system-ui, sans-serif;
-    word-break: break-word;
-  }
-  .fl-featured-email {
-    font-size: 0.63rem;
-    color: #6b7280;
-    margin: 0;
-    word-break: break-all;
-    font-family: var(--font-inter), system-ui, sans-serif;
-  }
+  .fl-feat:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+  .fl-feat-photo { width: 100%; height: 180px; background: #1a1a2e; overflow: hidden; flex-shrink: 0; }
+  .fl-feat-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+  .fl-feat-avatar { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #2d3748; }
+  .fl-feat-info { padding: 10px 12px 12px; text-align: center; border-top: 2px solid #006400; }
+  .fl-feat-name { font-weight: 700; color: #0d6efd; font-size: 0.85rem; margin: 0 0 2px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-inter), system-ui, sans-serif; }
+  .fl-feat:hover .fl-feat-name { color: #0a58ca; }
+  .fl-feat-role { font-size: 0.72rem; font-weight: 600; color: #374151; margin: 0 0 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-inter), system-ui, sans-serif; }
+  .fl-feat-desig { font-size: 0.69rem; color: #374151; margin: 0 0 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-inter), system-ui, sans-serif; }
+  .fl-feat-email { font-size: 0.62rem; color: #6b7280; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-inter), system-ui, sans-serif; }
 
-  /* Regular card — all others */
-  .fl-reg-card {
-    background: #fff;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    overflow: hidden;
-    text-decoration: none;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-    display: flex;
-    flex-direction: column;
-    font-family: var(--font-inter), system-ui, sans-serif;
-    /* KEY: uniform height across all cards in a row */
-    height: 100%;
-  }
-  .fl-reg-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 18px rgba(0,100,0,0.12);
-    border-color: #006400;
-  }
-  .fl-reg-photo {
-    width: 100%;
-    /* Fixed height so all photo areas are identical */
-    height: 160px;
-    background: #f8fafc;
-    overflow: hidden;
-    position: relative;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .fl-reg-photo img {
-    width: 100%; height: 100%;
-    /* contain: full image visible, never cropped */
-    object-fit: contain;
-    object-position: center top;
-    display: block;
-  }
-  .fl-reg-avatar {
-    width: 100%; height: 100%;
-    display: flex; align-items: center; justify-content: center;
-    background: #f1f5f9;
-  }
-  .fl-reg-info {
-    padding: 8px 10px 10px;
-    border-top: 2px solid #dcfce7;
-    /* flex: 1 so info area fills remaining card height uniformly */
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-  }
-  .fl-reg-name {
-    font-weight: 800;
-    color: #006400;
-    font-size: 0.75rem;
-    line-height: 1.35;
-    margin: 0 0 2px;
-    word-break: break-word;
+  .fl-circ {
+    background: #fff; border: 1px solid #dee2e6; border-radius: 8px;
+    padding: 16px 10px 14px; text-align: center; text-decoration: none;
+    display: flex; flex-direction: column; align-items: center;
+    height: 100%; box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
     font-family: var(--font-inter), system-ui, sans-serif;
   }
-  .fl-reg-card:hover .fl-reg-name { color: #004d00; }
-  .fl-reg-desig {
-    font-size: 0.67rem;
-    color: #374151;
-    margin: 0 0 2px;
-    line-height: 1.3;
-    word-break: break-word;
-    font-family: var(--font-inter), system-ui, sans-serif;
+  .fl-circ:hover { border-color: #006400; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,100,0,0.1); }
+  .fl-circ-img {
+    width: 110px; height: 110px; border-radius: 50%; overflow: hidden;
+    flex-shrink: 0; margin-bottom: 10px; border: 2px solid #e2e8f0;
+    background: #f1f5f9; transition: box-shadow 0.2s, border-color 0.2s;
   }
-  .fl-reg-email {
-    font-size: 0.60rem;
-    color: #6b7280;
-    margin: 0;
-    word-break: break-all;
-    line-height: 1.3;
-    font-family: var(--font-inter), system-ui, sans-serif;
-  }
+  .fl-circ:hover .fl-circ-img { border-color: #006400; box-shadow: 0 0 0 3px #006400, 0 0 0 6px rgba(0,100,0,0.15); }
+  .fl-circ-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+  .fl-circ-avatar { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #e2e8f0; }
+  .fl-circ-name { font-weight: 700; color: #006400; font-size: 0.75rem; margin: 0 0 2px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 100%; font-family: var(--font-inter), system-ui, sans-serif; }
+  .fl-circ:hover .fl-circ-name { color: #004d00; }
+  .fl-circ-desig { font-size: 0.67rem; color: #374151; margin: 0 0 1px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 100%; font-family: var(--font-inter), system-ui, sans-serif; }
+  .fl-circ-email { font-size: 0.60rem; color: #6b7280; margin: 0; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 100%; font-family: var(--font-inter), system-ui, sans-serif; }
+  .fl-heading { font-size: 1.1rem; font-weight: 800; color: #1a1a1a; margin: 0 0 4px; padding-bottom: 6px; border-bottom: 3px solid #006400; font-family: var(--font-inter), system-ui, sans-serif; display: inline-block; }
 }
-
-/* ─── About Section — Animated CSE Background ───────────────────────────────── */
+/* â”€â”€â”€ About Section â€” Animated CSE Background â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .about-cse-bg {
   background: #fff;
   position: relative;
@@ -623,7 +506,7 @@ body {
   }
 }
 
-/* ─── Utility: container ─────────────────────────────────────────────────────── */
+/* â”€â”€â”€ Utility: container â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .container-custom {
   width: 100%;
   max-width: 1280px;
@@ -642,7 +525,7 @@ body {
   .container-custom { padding-left: 3rem; padding-right: 3rem; }
 }
 
-/* ─── Animated underline for nav links ───────────────────────────────────────── */
+/* â”€â”€â”€ Animated underline for nav links â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .nav-underline {
   position: relative;
 }
@@ -659,7 +542,7 @@ body {
 .nav-underline:hover::after,
 .nav-underline[aria-current="page"]::after { width: 100%; }
 
-/* ─── Hero slider ────────────────────────────────────────────────────────────── */
+/* â”€â”€â”€ Hero slider â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @keyframes slider-fade-in {
   from { opacity: 0; transform: scale(1.04); }
   to   { opacity: 1; transform: scale(1); }
@@ -674,13 +557,13 @@ body {
 .slide-text-2 { animation: slide-up 0.6s 0.4s ease both; }
 .slide-text-3 { animation: slide-up 0.6s 0.6s ease both; }
 
-/* ─── Shared fade-in (used by tabs, dropdowns) ───────────────────────────────── */
+/* â”€â”€â”€ Shared fade-in (used by tabs, dropdowns) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ─── Navbar sliding underline ───────────────────────────────────────────────── */
+/* â”€â”€â”€ Navbar sliding underline â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @keyframes underline-slide {
   from { transform: scaleX(0); }
   to   { transform: scaleX(1); }
@@ -695,36 +578,37 @@ body {
   animation: progress-bar-grow var(--duration, 5500ms) linear forwards;
 }
 
-/* ─── Mobile: prevent horizontal overflow ────────────────────────────────────── */
+/* â”€â”€â”€ Mobile: prevent horizontal overflow â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 html, body { overflow-x: hidden; }
 
-/* ─── Mobile: touch-friendly tap targets ────────────────────────────────────── */
+/* â”€â”€â”€ Mobile: touch-friendly tap targets â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media (max-width: 768px) {
   button, a, [role="button"] { min-height: 44px; }
   .container-custom { overflow-x: hidden; }
 }
 
-/* ─── Tables: mobile-scroll wrapper ─────────────────────────────────────────── */
+/* â”€â”€â”€ Tables: mobile-scroll wrapper â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .table-scroll-wrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
 
-/* ─── Images: prevent layout shift ──────────────────────────────────────────── */
+/* â”€â”€â”€ Images: prevent layout shift â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 img { max-width: 100%; height: auto; }
 img[width][height] { aspect-ratio: attr(width) / attr(height); }
 
-/* ─── Line clamping utility ──────────────────────────────────────────────────── */
+/* â”€â”€â”€ Line clamping utility â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .line-clamp-1 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
 .line-clamp-2 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .line-clamp-3 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 
-/* ─── Responsive About grid fix ──────────────────────────────────────────────── */
+/* â”€â”€â”€ Responsive About grid fix â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media (max-width: 1023px) {
   .about-photo-grid { display: none; }
 }
 
-/* ─── Responsive hero — tablet / mobile ─────────────────────────────────────── */
+/* â”€â”€â”€ Responsive hero â€” tablet / mobile â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media (max-width: 640px) {
   .hero-title { font-size: clamp(1.5rem, 6vw, 2.5rem) !important; }
 }
+

@@ -4,8 +4,7 @@ import FacultyLoadError from '@/components/faculty/FacultyLoadError';
 import { fetchFacultyList } from '@/lib/faculty/data';
 import {
   isValidFacultyRecord, sortBySeniority, groupByDesignation,
-  profileHref,
-  type FacultyMember,
+  profileHref, type FacultyMember,
 } from '@/lib/faculty/shared';
 
 export const metadata: Metadata = {
@@ -13,105 +12,79 @@ export const metadata: Metadata = {
   description: 'Faculty members of the Department of Computer Science & Engineering, GSTU.',
 };
 
-/** Person silhouette SVG — no text/initials */
-function PersonIcon() {
+function PersonIcon({ size = 44 }: { size?: number }) {
   return (
-    <svg viewBox="0 0 60 60" fill="none" style={{ width: 44, height: 44 }}>
-      <circle cx="30" cy="20" r="12" fill="#cbd5e1"/>
-      <path d="M6 54c0-13.255 10.745-24 24-24s24 10.745 24 24" fill="#cbd5e1"/>
+    <svg viewBox="0 0 60 60" fill="none" style={{ width: size, height: size }}>
+      <circle cx="30" cy="20" r="12" fill="#94a3b8"/>
+      <path d="M6 54c0-13.255 10.745-24 24-24s24 10.745 24 24" fill="#94a3b8"/>
     </svg>
   );
 }
 
-// ── Featured card: Dean / Chairman — horizontal layout ────────────────────────
 function FeaturedCard({ member, roleLabel }: { member: FacultyMember; roleLabel: string }) {
-  const href        = profileHref(member);
-  const showEmail   = !!(member.email?.includes('@') && !/^faculty-\d+@/i.test(member.email ?? ''));
-  const displayName = `${member.title ? member.title + ' ' : ''}${member.name}`;
-
+  const href = profileHref(member);
+  const name = `${member.title ? member.title + ' ' : ''}${member.name}`;
+  const showEmail = !!(member.email?.includes('@') && !/^faculty-\d+@/i.test(member.email ?? ''));
   return (
-    <Link href={href} className="fl-featured">
-      {/* Left: portrait photo */}
-      <div className="fl-featured-photo">
-        {member.photo ? (
+    <Link href={href} className="fl-feat">
+      <div className="fl-feat-photo">
+        {member.photo
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={member.photo} alt={member.name} loading="lazy" />
-        ) : (
-          <div className="fl-reg-avatar">
-            <PersonIcon />
-          </div>
-        )}
+          ? <img src={member.photo} alt={member.name} loading="lazy"/>
+          : <div className="fl-feat-avatar"><PersonIcon size={64}/></div>
+        }
       </div>
-      {/* Right: info */}
-      <div className="fl-featured-info">
-        <p className="fl-featured-name">{displayName}</p>
-        <span className="fl-featured-badge">{roleLabel}</span>
-        <p className="fl-featured-desig">{member.designation}</p>
-        {showEmail && <p className="fl-featured-email">{member.email}</p>}
+      <div className="fl-feat-info">
+        <p className="fl-feat-name">{name}</p>
+        <p className="fl-feat-role">{roleLabel}</p>
+        <p className="fl-feat-desig">{member.designation}</p>
+        {showEmail && <p className="fl-feat-email">{member.email}</p>}
       </div>
     </Link>
   );
 }
 
-// ── Regular card: all other faculty — vertical layout ─────────────────────────
-function RegularCard({ member }: { member: FacultyMember }) {
-  const href        = profileHref(member);
-  const showEmail   = !!(member.email?.includes('@') && !/^faculty-\d+@/i.test(member.email ?? ''));
-  const displayName = `${member.title ? member.title + ' ' : ''}${member.name}`;
-
+function CircleCard({ member }: { member: FacultyMember }) {
+  const href = profileHref(member);
+  const name = `${member.title ? member.title + ' ' : ''}${member.name}`;
+  const showEmail = !!(member.email?.includes('@') && !/^faculty-\d+@/i.test(member.email ?? ''));
   return (
-    <Link href={href} className="fl-reg-card">
-      <div className="fl-reg-photo">
-        {member.photo ? (
+    <Link href={href} className="fl-circ">
+      <div className="fl-circ-img">
+        {member.photo
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={member.photo} alt={member.name} loading="lazy" />
-        ) : (
-          <div className="fl-reg-avatar">
-            <PersonIcon />
-          </div>
-        )}
+          ? <img src={member.photo} alt={member.name} loading="lazy"/>
+          : <div className="fl-circ-avatar"><PersonIcon size={44}/></div>
+        }
       </div>
-      <div className="fl-reg-info">
-        <p className="fl-reg-name">{displayName}</p>
-        <p className="fl-reg-desig">{member.designation}</p>
-        {showEmail && <p className="fl-reg-email">{member.email}</p>}
-      </div>
+      <p className="fl-circ-name">{name}</p>
+      <p className="fl-circ-desig">{member.designation}</p>
+      {showEmail && <p className="fl-circ-email">{member.email}</p>}
     </Link>
   );
 }
 
-// ── Section heading — left aligned, green underline bar ───────────────────────
-function SectionHeading({ label }: { label: string }) {
+function SectionHead({ label }: { label: string }) {
   return (
-    <div style={{ marginBottom: '20px' }}>
-      <h2 style={{
-        fontSize: '1.1rem', fontWeight: 800, color: '#1e293b',
-        margin: '0 0 6px',
-        fontFamily: 'var(--font-inter), system-ui, sans-serif',
-      }}>
-        {label}
-      </h2>
-      <div style={{ width: 48, height: 3, background: '#006400', borderRadius: 2 }} />
+    <div style={{ marginBottom: 16 }}>
+      <h2 className="fl-heading">{label}</h2>
     </div>
   );
 }
 
-// ── Main page ─────────────────────────────────────────────────────────────────
-export default async function ActiveFacultyPage() {
+export default async function FacultyPage() {
   const result = await fetchFacultyList(false);
-
   if (!result.ok) {
     return (
-      <main className="bg-white min-h-screen pb-16">
-        <div className="container-custom max-w-5xl pt-10">
-          <FacultyLoadError title="Couldn't load faculty" message="The server is warming up. Please wait a moment and refresh the page." />
+      <main style={{ background: '#f8f9fa', minHeight: '100vh', paddingBottom: '3rem' }}>
+        <div className="container-custom" style={{ maxWidth: 1100, paddingTop: '1.5rem' }}>
+          <FacultyLoadError title="Couldn't load faculty" message="Server is warming up. Please refresh." />
         </div>
       </main>
     );
   }
 
   const all = result.members;
-
   const deans = all.filter(m => isValidFacultyRecord(m) && m.staffType === 'dean' && m.isActive !== false);
   const shownIds = new Set(deans.map(m => m.id));
 
@@ -133,69 +106,53 @@ export default async function ActiveFacultyPage() {
     ...deans.map(m => ({ m, role: 'Dean' })),
     ...chairmen.map(m => ({ m, role: 'Head of Dept.' })),
   ];
-  const hasAny = leadership.length + activeFaculty.length > 0;
 
   return (
-    <main style={{ background: '#f8fafc', minHeight: '100vh', paddingBottom: '4rem' }}>
-      <div className="container-custom" style={{ maxWidth: 1100, paddingTop: '2rem' }}>
+    <main style={{ background: '#f8f9fa', minHeight: '100vh', paddingBottom: '3rem' }}>
+      <div className="container-custom" style={{ maxWidth: 1100, paddingTop: '1.5rem' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
 
-        {!hasAny ? (
-          <p style={{ textAlign: 'center', color: '#94a3b8', padding: '6rem 0' }}>No active faculty members found.</p>
-        ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
+          {/* Dean + Chairman — featured, 2 per row centered */}
+          {leadership.length > 0 && (
+            <section>
+              <div style={{
+                display: 'grid',
+                gridTemplateColumns: `repeat(${Math.min(leadership.length, 2)}, minmax(0, 300px))`,
+                gap: '1rem',
+                justifyContent: 'center',
+              }}>
+                {leadership.map(({ m, role }) => (
+                  <FeaturedCard key={m.id} member={m} roleLabel={role} />
+                ))}
+              </div>
+            </section>
+          )}
 
-            {/* Dean + Chairman — FeaturedCard, 2 per row, centered, max-width 600px */}
-            {leadership.length > 0 && (
-              <section>
-                <div style={{
-                  display: 'grid',
-                  gridTemplateColumns: `repeat(${Math.min(leadership.length, 2)}, minmax(0, 1fr))`,
-                  gap: '1rem',
-                  maxWidth: 600,
-                }}>
-                  {leadership.map(({ m, role }) => (
-                    <FeaturedCard key={m.id} member={m} roleLabel={role} />
-                  ))}
-                </div>
-              </section>
-            )}
+          {/* Faculty groups — 5 per row */}
+          {groups.map(({ designation, members }) => (
+            <section key={designation} id={designation.replace(/\s+/g, '-').toLowerCase()}>
+              <SectionHead label={`${designation}s`} />
+              <div className="faculty-bracu-grid">
+                {members.map(m => <CircleCard key={m.id} member={m} />)}
+              </div>
+            </section>
+          ))}
 
-            {/* Regular faculty groups — 5-col desktop, 3-col tablet, 2-col mobile */}
-            {groups.map(({ designation, members }) => (
-              <section key={designation} id={designation.replace(/\s+/g, '-').toLowerCase()}>
-                <SectionHeading label={designation} />
-                <div style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-                  gap: '0.875rem',
-                }}
-                  className="faculty-grid"
-                >
-                  {members.map((m) => (
-                    <RegularCard key={m.id} member={m} />
-                  ))}
-                </div>
-              </section>
-            ))}
-
-          </div>
-        )}
+        </div>
       </div>
 
-      {/* Responsive grid breakpoints */}
       <style>{`
-        .faculty-grid {
+        .faculty-bracu-grid {
+          display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.75rem;
+          align-items: start;
         }
         @media (min-width: 640px) {
-          .faculty-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-          }
+          .faculty-bracu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         }
         @media (min-width: 1024px) {
-          .faculty-grid {
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-          }
+          .faculty-bracu-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
         }
       `}</style>
     </main>
