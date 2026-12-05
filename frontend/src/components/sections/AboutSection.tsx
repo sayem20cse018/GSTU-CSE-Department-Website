@@ -71,8 +71,63 @@ export default async function AboutSection() {
     { src: s?.aboutImage4 || FALLBACK_IMAGES[3].src, alt: 'Research & Innovation', span: 'col-span-2 row-span-1', label: 'Research' },
   ];
   return (
-    <section className="section-py bg-white" aria-labelledby="about-heading">
-      <div className="container-custom">
+    <section className="section-py about-cse-bg" aria-labelledby="about-heading" style={{ position: 'relative', overflow: 'hidden' }}>
+      {/* ── Animated CSE background (behind all content, z-index 0) ── */}
+      <div className="about-cse-canvas" aria-hidden="true">
+        {/* Circuit lines SVG */}
+        <svg className="about-circuit" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+          {/* Horizontal traces */}
+          <path d="M0 150 H200 V250 H500 V180 H800 V250 H1200" stroke="#16a34a" strokeWidth="1" fill="none" strokeDasharray="6,4" opacity="0.18"/>
+          <path d="M0 400 H150 V350 H400 V420 H700 V350 H1000 V380 H1200" stroke="#16a34a" strokeWidth="1" fill="none" strokeDasharray="6,4" opacity="0.14"/>
+          <path d="M200 0 V120 H350 V200 H280 V300" stroke="#16a34a" strokeWidth="0.8" fill="none" strokeDasharray="4,6" opacity="0.12"/>
+          <path d="M900 0 V80 H1050 V160 H980 V280 H1100 V400" stroke="#16a34a" strokeWidth="0.8" fill="none" strokeDasharray="4,6" opacity="0.12"/>
+          {/* Nodes */}
+          {[[200,150],[500,250],[800,180],[150,400],[700,350],[350,120],[900,80]].map(([cx,cy],i) => (
+            <circle key={i} cx={cx} cy={cy} r="4" fill="#16a34a" opacity="0.25"/>
+          ))}
+          {[[200,150],[500,250],[800,180],[150,400],[700,350]].map(([cx,cy],i) => (
+            <circle key={`pulse-${i}`} cx={cx} cy={cy} r="8" fill="none" stroke="#16a34a" strokeWidth="1" opacity="0.15" className="about-node-pulse"/>
+          ))}
+        </svg>
+
+        {/* Floating binary digits */}
+        {[
+          { text:'01', x:'5%',  y:'20%', d:'0s',   dur:'18s' },
+          { text:'10', x:'15%', y:'70%', d:'3s',   dur:'22s' },
+          { text:'1',  x:'25%', y:'40%', d:'1s',   dur:'16s' },
+          { text:'01', x:'72%', y:'15%', d:'2s',   dur:'20s' },
+          { text:'0',  x:'85%', y:'55%', d:'4s',   dur:'14s' },
+          { text:'10', x:'92%', y:'80%', d:'0.5s', dur:'19s' },
+          { text:'1',  x:'45%', y:'85%', d:'2.5s', dur:'17s' },
+          { text:'00', x:'58%', y:'30%', d:'1.5s', dur:'21s' },
+        ].map((b, i) => (
+          <span key={i} className="about-binary"
+            style={{ left: b.x, top: b.y, animationDelay: b.d, animationDuration: b.dur }}>
+            {b.text}
+          </span>
+        ))}
+
+        {/* Programming symbols */}
+        {[
+          { sym:'{ }',   x:'8%',  y:'50%', d:'0s',   dur:'25s' },
+          { sym:'</>',   x:'30%', y:'10%', d:'4s',   dur:'28s' },
+          { sym:'<>',    x:'62%', y:'65%', d:'2s',   dur:'22s' },
+          { sym:'const', x:'78%', y:'25%', d:'6s',   dur:'30s' },
+          { sym:'{ }',   x:'88%', y:'72%', d:'1s',   dur:'26s' },
+          { sym:'</>',   x:'48%', y:'92%', d:'3.5s', dur:'24s' },
+        ].map((s, i) => (
+          <span key={i} className="about-symbol"
+            style={{ left: s.x, top: s.y, animationDelay: s.d, animationDuration: s.dur }}>
+            {s.sym}
+          </span>
+        ))}
+
+        {/* Gradient glow blobs */}
+        <div className="about-blob about-blob-1" aria-hidden="true"/>
+        <div className="about-blob about-blob-2" aria-hidden="true"/>
+      </div>
+
+      <div className="container-custom" style={{ position: 'relative', zIndex: 1 }}>
 
         {/* Section header */}
         <div className="flex items-center gap-4 mb-10">
