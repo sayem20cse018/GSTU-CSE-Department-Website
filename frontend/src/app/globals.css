@@ -446,6 +446,8 @@ body {
     display: flex;
     flex-direction: column;
     font-family: var(--font-inter), system-ui, sans-serif;
+    /* KEY: uniform height across all cards in a row */
+    height: 100%;
   }
   .fl-reg-card:hover {
     transform: translateY(-3px);
@@ -454,14 +456,19 @@ body {
   }
   .fl-reg-photo {
     width: 100%;
-    aspect-ratio: 1 / 1.2;
+    /* Fixed height so all photo areas are identical */
+    height: 160px;
     background: #f8fafc;
     overflow: hidden;
     position: relative;
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .fl-reg-photo img {
     width: 100%; height: 100%;
+    /* contain: full image visible, never cropped */
     object-fit: contain;
     object-position: center top;
     display: block;
@@ -474,7 +481,11 @@ body {
   .fl-reg-info {
     padding: 8px 10px 10px;
     border-top: 2px solid #dcfce7;
+    /* flex: 1 so info area fills remaining card height uniformly */
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
   }
   .fl-reg-name {
     font-weight: 800;
