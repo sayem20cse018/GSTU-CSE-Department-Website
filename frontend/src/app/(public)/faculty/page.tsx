@@ -4,7 +4,7 @@ import FacultyLoadError from '@/components/faculty/FacultyLoadError';
 import { fetchFacultyList } from '@/lib/faculty/data';
 import {
   isValidFacultyRecord, sortBySeniority, groupByDesignation,
-  getInitials, profileHref, AVATAR_GRADIENTS,
+  getInitials, profileHref,
   type FacultyMember,
 } from '@/lib/faculty/shared';
 
@@ -13,29 +13,39 @@ export const metadata: Metadata = {
   description: 'Faculty members of the Department of Computer Science & Engineering, GSTU.',
 };
 
+/** Person silhouette SVG for no-photo */
+function PersonIcon() {
+  return (
+    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"
+      style={{ width: 56, height: 56 }}>
+      <circle cx="40" cy="28" r="16" fill="#94a3b8"/>
+      <path d="M8 72c0-17.673 14.327-32 32-32s32 14.327 32 32" fill="#94a3b8"/>
+    </svg>
+  );
+}
+
 // ── LARGE card: Dean / Chairman ───────────────────────────────────────────────
 function LargeCard({ member, roleLabel }: { member: FacultyMember; roleLabel?: string }) {
   const href        = profileHref(member);
-  const initials    = getInitials(member.name);
   const showEmail   = !!(member.email?.includes('@') && !/^faculty-\d+@/i.test(member.email ?? ''));
   const displayName = `${member.title ? member.title + ' ' : ''}${member.name}`;
 
   return (
     <Link href={href} className="fl-large-card">
-      {/* Photo — landscape ratio */}
-      <div style={{ position: 'relative', aspectRatio: '4/3', background: '#1e293b', overflow: 'hidden' }}>
+      {/* Photo — fixed height, full cover */}
+      <div style={{ position: 'relative', height: 220, background: '#f1f5f9', overflow: 'hidden' }}>
         {member.photo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={member.photo} alt={member.name} loading="lazy"
             style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block' }}/>
         ) : (
-          <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#1e3a5f' }}>
-            <span style={{ fontSize: '3rem', fontWeight: 900, color: '#fff' }}>{initials}</span>
+          <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#e2e8f0' }}>
+            <PersonIcon />
           </div>
         )}
       </div>
       {/* Info */}
-      <div style={{ padding: '12px 14px 14px', textAlign: 'center', borderTop: '2px solid #006400' }}>
+      <div style={{ padding: '10px 12px 12px', textAlign: 'center', borderTop: '2px solid #006400' }}>
         <p className="fl-name-lg">{displayName}</p>
         {roleLabel && <p className="fl-role" style={{ fontWeight: 600 }}>{roleLabel}</p>}
         <p className="fl-role">{member.designation}</p>
@@ -45,28 +55,23 @@ function LargeCard({ member, roleLabel }: { member: FacultyMember; roleLabel?: s
   );
 }
 
-// ── SMALL card: regular faculty (circular photo) ──────────────────────────────
-function SmallCard({ member, index }: { member: FacultyMember; index: number }) {
+// ── SMALL card: regular faculty ───────────────────────────────────────────────
+function SmallCard({ member }: { member: FacultyMember }) {
   const href        = profileHref(member);
-  const initials    = getInitials(member.name);
   const showEmail   = !!(member.email?.includes('@') && !/^faculty-\d+@/i.test(member.email ?? ''));
   const displayName = `${member.title ? member.title + ' ' : ''}${member.name}`;
 
   return (
     <Link href={href} className="fl-small-card">
-      {/* Circular photo */}
       <div className="fl-circle">
         {member.photo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={member.photo} alt={member.name} loading="lazy"/>
         ) : (
-          <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: AVATAR_GRADIENTS[index % AVATAR_GRADIENTS.length] }}>
-            <span style={{ fontSize: '1.6rem', fontWeight: 900, color: '#fff' }}>{initials}</span>
-          </div>
+          <div className="fl-circle-avatar"><PersonIcon /></div>
         )}
       </div>
-      {/* Info */}
-      <div style={{ flex: 1, width: '100%' }}>
+      <div style={{ width: '100%' }}>
         <p className="fl-name-sm">{displayName}</p>
         <p className="fl-role">{member.designation}</p>
         {showEmail && <p className="fl-email">{member.email}</p>}
@@ -75,14 +80,18 @@ function SmallCard({ member, index }: { member: FacultyMember; index: number }) 
   );
 }
 
-// ── Section heading ───────────────────────────────────────────────────────────
+// ── Section heading — LEFT aligned ────────────────────────────────────────────
 function SectionHeading({ label }: { label: string }) {
   return (
-    <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-      <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#1e293b', margin: '0 0 8px', fontFamily: 'var(--font-inter), system-ui, sans-serif' }}>
+    <div style={{ marginBottom: '20px' }}>
+      <h2 style={{
+        fontSize: '1.1rem', fontWeight: 800, color: '#1e293b',
+        margin: '0 0 6px',
+        fontFamily: 'var(--font-inter), system-ui, sans-serif',
+      }}>
         {label}
       </h2>
-      <div style={{ width: 60, height: 3, background: '#006400', margin: '0 auto', borderRadius: 2 }}/>
+      <div style={{ width: 48, height: 3, background: '#006400', borderRadius: 2 }}/>
     </div>
   );
 }
@@ -131,19 +140,17 @@ export default async function ActiveFacultyPage() {
       <div className="container-custom" style={{ maxWidth: 1100, paddingTop: '2rem' }}>
 
         {!hasAny ? (
-          <p style={{ textAlign: 'center', color: '#94a3b8', padding: '6rem 0' }}>
-            No active faculty members found.
-          </p>
+          <p style={{ textAlign: 'center', color: '#94a3b8', padding: '6rem 0' }}>No active faculty members found.</p>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '3rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
 
-            {/* Dean + Chairman — large cards, 2 per row, centered */}
+            {/* Dean + Chairman — large cards, centered, max 2 per row */}
             {leadership.length > 0 && (
               <section>
                 <div style={{
                   display: 'grid',
-                  gridTemplateColumns: `repeat(${Math.min(leadership.length, 2)}, minmax(0, 280px))`,
-                  gap: '1.5rem',
+                  gridTemplateColumns: `repeat(${Math.min(leadership.length, 2)}, minmax(0, 260px))`,
+                  gap: '1.25rem',
                   justifyContent: 'center',
                 }}>
                   {leadership.map(({ m, role }) => (
@@ -153,17 +160,17 @@ export default async function ActiveFacultyPage() {
               </section>
             )}
 
-            {/* Regular faculty — by designation, 5 per row */}
+            {/* Regular faculty — 5 per row fixed */}
             {groups.map(({ designation, members }) => (
               <section key={designation} id={designation.replace(/\s+/g, '-').toLowerCase()}>
                 <SectionHeading label={designation} />
                 <div style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(148px, 1fr))',
-                  gap: '1rem',
+                  gridTemplateColumns: 'repeat(5, 1fr)',
+                  gap: '0.875rem',
                 }}>
-                  {members.map((m, i) => (
-                    <SmallCard key={m.id} member={m} index={i} />
+                  {members.map((m) => (
+                    <SmallCard key={m.id} member={m} />
                   ))}
                 </div>
               </section>
