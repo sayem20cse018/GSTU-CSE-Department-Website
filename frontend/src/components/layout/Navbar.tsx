@@ -87,7 +87,7 @@ function DropdownPortal({
 const ITEM_BASE = [
   'relative flex items-center gap-1',
   'px-3 h-[3.25rem]',
-  'text-[0.8rem] font-bold whitespace-nowrap',
+  'text-[0.82rem] font-extrabold whitespace-nowrap',
   'transition-colors duration-200',
   'after:absolute after:bottom-0 after:left-0 after:h-[2.5px] after:w-full',
   'after:scale-x-0 after:origin-left after:transition-transform after:duration-250',
@@ -189,10 +189,9 @@ export default function Navbar() {
     <>
       <nav
         ref={navRef}
-        className="sticky top-0 z-[9999] transition-all duration-300"
+        className="relative z-[9999] transition-all duration-300"
         style={{
           background: '#ffffff',
-          backdropFilter: scrolled ? 'blur(12px)' : undefined,
           borderBottom: '1px solid rgba(0,0,0,0.08)',
           boxShadow: scrolled ? '0 2px 16px rgba(0,0,0,0.10)' : 'none',
         }}

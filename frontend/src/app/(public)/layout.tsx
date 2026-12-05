@@ -10,8 +10,10 @@ import ScrollToTop from '@/components/ui/ScrollToTop';
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <SiteHeader />
-      <Navbar />
+      <div className="sticky top-0 z-[9999]">
+        <SiteHeader />
+        <Navbar />
+      </div>
       <main className="flex flex-col flex-1 min-h-0">{children}</main>
       <Footer />
       <ScrollToTop />

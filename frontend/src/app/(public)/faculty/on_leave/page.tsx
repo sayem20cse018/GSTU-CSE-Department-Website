@@ -1,31 +1,49 @@
 import type { Metadata } from 'next';
-import FacultyCard from '@/components/faculty/FacultyCard';
+import Link from 'next/link';
 import FacultyLoadError from '@/components/faculty/FacultyLoadError';
 import { fetchFacultyList } from '@/lib/faculty/data';
-import { isValidFacultyRecord, sortBySeniority, groupByDesignation } from '@/lib/faculty/shared';
+import { isValidFacultyRecord, sortBySeniority, groupByDesignation, profileHref, type FacultyMember } from '@/lib/faculty/shared';
 
 export const maxDuration = 25;
-
 export const metadata: Metadata = { title: 'Faculty on Leave — GSTU CSE' };
 
-function SectionHeading({ label, count }: { label: string; count: number }) {
+function PersonIcon() {
   return (
-    <div className="flex items-center gap-3 mb-6">
-      <div className="w-1 h-6 rounded-full shrink-0" style={{ background: '#d97706' }} />
-      <h2 className="text-sm font-extrabold text-slate-800 uppercase tracking-widest">{label}</h2>
-      <span className="text-xs text-slate-400 font-medium">({count})</span>
-      <div className="flex-1 h-px bg-slate-100" />
-    </div>
+    <svg viewBox="0 0 60 60" fill="none" style={{ width: 44, height: 44 }}>
+      <circle cx="30" cy="20" r="12" fill="#94a3b8"/>
+      <path d="M6 54c0-13.255 10.745-24 24-24s24 10.745 24 24" fill="#94a3b8"/>
+    </svg>
+  );
+}
+
+function CircleCard({ member }: { member: FacultyMember }) {
+  const href = profileHref(member);
+  const name = `${member.title ? member.title + ' ' : ''}${member.name}`;
+  const showEmail = !!(member.email?.includes('@') && !/^faculty-\d+@/i.test(member.email ?? ''));
+  return (
+    <Link href={href} className="fl-circ">
+      <div className="fl-circ-img">
+        {member.photo
+          // eslint-disable-next-line @next/next/no-img-element
+          ? <img src={member.photo} alt={member.name} loading="lazy"/>
+          : <div className="fl-circ-avatar"><PersonIcon /></div>
+        }
+      </div>
+      <span className="fl-circ-badge">On Leave</span>
+      <p className="fl-circ-name">{name}</p>
+      <p className="fl-circ-desig">{member.designation}</p>
+      {showEmail && <p className="fl-circ-email">{member.email}</p>}
+      <span className="fl-circ-view">View Profile</span>
+    </Link>
   );
 }
 
 export default async function FacultyOnLeavePage() {
   const result = await fetchFacultyList(false);
-
   if (!result.ok) {
     return (
-      <main className="bg-white min-h-screen pt-28 pb-16">
-        <div className="container-custom max-w-7xl">
+      <main style={{ background: '#f8f9fa', minHeight: '100vh', paddingBottom: '3rem' }}>
+        <div className="container-custom" style={{ maxWidth: 1100, paddingTop: '1.5rem' }}>
           <FacultyLoadError title="Couldn't load faculty records" />
         </div>
       </main>
@@ -37,29 +55,35 @@ export default async function FacultyOnLeavePage() {
       isValidFacultyRecord(m) && m.staffType === 'faculty' && m.employmentStatus === 'on_leave',
     ),
   );
-
   const groups = groupByDesignation(members);
 
   return (
-    <main className="bg-white min-h-screen pt-28 pb-16">
-      <div className="container-custom max-w-7xl">
+    <main style={{ background: '#f8f9fa', minHeight: '100vh', paddingBottom: '3rem' }}>
+      <div className="container-custom" style={{ maxWidth: 1100, paddingTop: '1.5rem' }}>
         {members.length === 0 ? (
-          <p className="text-slate-400 text-center py-24">No faculty members are currently on leave.</p>
+          <p style={{ textAlign: 'center', color: '#94a3b8', padding: '6rem 0' }}>
+            No faculty members are currently on leave.
+          </p>
         ) : (
-          <div className="space-y-14">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
             {groups.map(({ designation, members: list }) => (
-              <section key={designation}>
-                <SectionHeading label={designation} count={list.length} />
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-5">
-                  {list.map((m, i) => (
-                    <FacultyCard key={m.id} member={m} index={i} badge="On Leave" badgeColor="#d97706" />
-                  ))}
+              <section key={designation} id={designation.replace(/\s+/g, '-').toLowerCase()}>
+                <div style={{ marginBottom: 16 }}>
+                  <h2 className="fl-heading">{designation}</h2>
+                </div>
+                <div className="faculty-bracu-grid">
+                  {list.map(m => <CircleCard key={m.id} member={m} />)}
                 </div>
               </section>
             ))}
           </div>
         )}
       </div>
+      <style>{`
+        .faculty-bracu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; align-items: start; }
+        @media (min-width: 640px) { .faculty-bracu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media (min-width: 1024px) { .faculty-bracu-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+      `}</style>
     </main>
   );
 }

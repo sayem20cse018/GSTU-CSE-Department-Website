@@ -44,7 +44,7 @@ function FeaturedCard({ member, roleLabel }: { member: FacultyMember; roleLabel:
   );
 }
 
-function CircleCard({ member }: { member: FacultyMember }) {
+function CircleCard({ member, badge }: { member: FacultyMember; badge?: string }) {
   const href = profileHref(member);
   const name = `${member.title ? member.title + ' ' : ''}${member.name}`;
   const showEmail = !!(member.email?.includes('@') && !/^faculty-\d+@/i.test(member.email ?? ''));
@@ -57,9 +57,11 @@ function CircleCard({ member }: { member: FacultyMember }) {
           : <div className="fl-circ-avatar"><PersonIcon size={44}/></div>
         }
       </div>
+      {badge && <span className="fl-circ-badge">{badge}</span>}
       <p className="fl-circ-name">{name}</p>
       <p className="fl-circ-desig">{member.designation}</p>
       {showEmail && <p className="fl-circ-email">{member.email}</p>}
+      <span className="fl-circ-view">View Profile</span>
     </Link>
   );
 }

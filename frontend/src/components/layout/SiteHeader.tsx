@@ -68,10 +68,11 @@ export default async function SiteHeader() {
             <p style={{ fontFamily:'var(--font-montserrat)', fontWeight:700, fontSize:'0.68rem', letterSpacing:'0.18em', textTransform:'uppercase', color:'#4b5563', lineHeight: 1.1, marginBottom: '3px' }}>
               {s.showDeptPrefix !== false ? 'Department of' : ''}
             </p>
-            <p style={{ fontFamily, fontWeight:900, fontSize:'1.55rem', letterSpacing:'-0.01em', color: accentColor, textTransform:'uppercase', lineHeight: 1.15 }}>
+            <p style={{ fontFamily, fontWeight:900, fontSize:'1.65rem', letterSpacing:'-0.01em', color: accentColor, textTransform:'uppercase', lineHeight: 1.15 }}
+              className="group-hover:opacity-80 transition-opacity">
               {deptCore}
             </p>
-            <p style={{ fontFamily:'var(--font-montserrat)', fontWeight:800, fontSize:'0.72rem', letterSpacing:'0.12em', textTransform:'uppercase', color:'#111827', lineHeight: 1.1, marginTop: '4px' }}>
+            <p style={{ fontFamily:'var(--font-montserrat)', fontWeight:800, fontSize:'0.80rem', letterSpacing:'0.08em', textTransform:'uppercase', color:'#111827', lineHeight: 1.1, marginTop: '4px' }}>
               {s.universityName}
             </p>
           </div>
@@ -114,33 +115,33 @@ export default async function SiteHeader() {
 
           {/* Utility links */}
           <div className="relative flex items-center gap-0.5 ml-auto shrink-0">
-            <Link href="/contact" className="flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1.5 rounded-lg transition text-white/75 hover:text-white hover:bg-white/10">
+            <Link href="/contact" className="flex items-center gap-1.5 text-[12px] font-bold px-2.5 py-1.5 rounded-lg transition text-white hover:bg-white/15">
               <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
               </svg>
               Contact
             </Link>
-            <div className="w-px h-4 mx-0.5 bg-white/20"/>
+            <div className="w-px h-4 mx-0.5 bg-white/30"/>
             <a href={s.moodleUrl || 'https://moodle.gstu.edu.bd'} target="_blank" rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1.5 rounded-lg transition text-white/75 hover:text-white hover:bg-white/10">
+              className="flex items-center gap-1.5 text-[12px] font-bold px-2.5 py-1.5 rounded-lg transition text-white hover:bg-white/15">
               <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
               </svg>
               Moodle
             </a>
-            <div className="w-px h-4 mx-0.5 bg-white/20"/>
+            <div className="w-px h-4 mx-0.5 bg-white/30"/>
             <HeaderSearch dark />
-            <div className="w-px h-4 mx-0.5 bg-white/20"/>
+            <div className="w-px h-4 mx-0.5 bg-white/30"/>
             <Link href="/student/login"
-              className="flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1.5 rounded-lg text-white transition hover:bg-white/10"
-              style={{ border: '1px solid rgba(255,255,255,0.35)' }}>
+              className="flex items-center gap-1.5 text-[12px] font-bold px-3 py-1.5 rounded-lg text-white transition hover:bg-white/15"
+              style={{ border: '1.5px solid rgba(255,255,255,0.5)' }}>
               <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
               </svg>
               Student Login
             </Link>
             <Link href="/student/register"
-              className="flex items-center gap-1.5 text-[11px] font-extrabold ml-1.5 px-4 py-1.5 rounded-lg text-green-900 transition hover:opacity-90"
+              className="flex items-center gap-1.5 text-[12px] font-extrabold ml-1.5 px-4 py-1.5 rounded-lg text-green-900 transition hover:opacity-90"
               style={{ background: '#ffffff', boxShadow: '0 2px 10px rgba(0,0,0,0.2)' }}>
               <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>

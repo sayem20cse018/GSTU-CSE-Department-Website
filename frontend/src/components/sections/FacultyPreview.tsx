@@ -28,20 +28,38 @@ function CircleCard({ member }: { member: FacultyMember }) {
       <p className="fl-circ-name">{name}</p>
       <p className="fl-circ-desig">{member.designation}</p>
       {showEmail && <p className="fl-circ-email">{member.email}</p>}
+      <span className="fl-circ-view">View Profile</span>
     </Link>
   );
 }
 
 export default async function FacultyPreview() {
   const result = await fetchFacultyList(3600);
-  const preview = result.ok
+
+  // Get chairman first, then top faculty up to 5 total
+  const chairman = result.ok
+    ? result.members.find(f =>
+        isValidFacultyRecord(f) && f.staffType === 'chairman' &&
+        f.isCurrentChairman === true && f.isActive !== false,
+      )
+    : undefined;
+
+  const facultyList = result.ok
     ? sortBySeniority(
         result.members.filter(f =>
           isValidFacultyRecord(f) && f.staffType === 'faculty' &&
           f.employmentStatus !== 'on_leave' && f.isActive !== false,
         ),
-      ).slice(0, 5)
+      )
     : [];
+
+  // Build preview: chairman first, then fill up to 5
+  const preview: FacultyMember[] = [];
+  if (chairman) preview.push(chairman);
+  for (const f of facultyList) {
+    if (preview.length >= 5) break;
+    if (!preview.find(p => p.id === f.id)) preview.push(f);
+  }
 
   return (
     <section className="section-py bg-white">
@@ -73,20 +91,10 @@ export default async function FacultyPreview() {
           </>
         )}
       </div>
-
       <style>{`
-        .faculty-bracu-grid {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 0.75rem;
-          align-items: start;
-        }
-        @media (min-width: 640px) {
-          .faculty-bracu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        }
-        @media (min-width: 1024px) {
-          .faculty-bracu-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-        }
+        .faculty-bracu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; align-items: start; }
+        @media (min-width: 640px) { .faculty-bracu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media (min-width: 1024px) { .faculty-bracu-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
       `}</style>
     </section>
   );
