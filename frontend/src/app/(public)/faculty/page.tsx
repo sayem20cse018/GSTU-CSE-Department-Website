@@ -4,7 +4,7 @@ import FacultyLoadError from '@/components/faculty/FacultyLoadError';
 import { fetchFacultyList } from '@/lib/faculty/data';
 import {
   isValidFacultyRecord, sortBySeniority, groupByDesignation,
-  getInitials, profileHref,
+  profileHref,
   type FacultyMember,
 } from '@/lib/faculty/shared';
 
@@ -13,74 +13,74 @@ export const metadata: Metadata = {
   description: 'Faculty members of the Department of Computer Science & Engineering, GSTU.',
 };
 
-/** Person silhouette SVG for no-photo */
+/** Person silhouette SVG — no text/initials */
 function PersonIcon() {
   return (
-    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"
-      style={{ width: 56, height: 56 }}>
-      <circle cx="40" cy="28" r="16" fill="#94a3b8"/>
-      <path d="M8 72c0-17.673 14.327-32 32-32s32 14.327 32 32" fill="#94a3b8"/>
+    <svg viewBox="0 0 60 60" fill="none" style={{ width: 44, height: 44 }}>
+      <circle cx="30" cy="20" r="12" fill="#cbd5e1"/>
+      <path d="M6 54c0-13.255 10.745-24 24-24s24 10.745 24 24" fill="#cbd5e1"/>
     </svg>
   );
 }
 
-// ── LARGE card: Dean / Chairman ───────────────────────────────────────────────
-function LargeCard({ member, roleLabel }: { member: FacultyMember; roleLabel?: string }) {
+// ── Featured card: Dean / Chairman — horizontal layout ────────────────────────
+function FeaturedCard({ member, roleLabel }: { member: FacultyMember; roleLabel: string }) {
   const href        = profileHref(member);
   const showEmail   = !!(member.email?.includes('@') && !/^faculty-\d+@/i.test(member.email ?? ''));
   const displayName = `${member.title ? member.title + ' ' : ''}${member.name}`;
 
   return (
-    <Link href={href} className="fl-large-card">
-      {/* Photo — fixed height, full cover */}
-      <div style={{ position: 'relative', height: 220, background: '#f1f5f9', overflow: 'hidden' }}>
+    <Link href={href} className="fl-featured">
+      {/* Left: portrait photo */}
+      <div className="fl-featured-photo">
         {member.photo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={member.photo} alt={member.name} loading="lazy"
-            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block' }}/>
+          <img src={member.photo} alt={member.name} loading="lazy" />
         ) : (
-          <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#e2e8f0' }}>
+          <div className="fl-reg-avatar">
             <PersonIcon />
           </div>
         )}
       </div>
-      {/* Info */}
-      <div style={{ padding: '10px 12px 12px', textAlign: 'center', borderTop: '2px solid #006400' }}>
-        <p className="fl-name-lg">{displayName}</p>
-        {roleLabel && <p className="fl-role" style={{ fontWeight: 600 }}>{roleLabel}</p>}
-        <p className="fl-role">{member.designation}</p>
-        {showEmail && <p className="fl-email">{member.email}</p>}
+      {/* Right: info */}
+      <div className="fl-featured-info">
+        <p className="fl-featured-name">{displayName}</p>
+        <span className="fl-featured-badge">{roleLabel}</span>
+        <p className="fl-featured-desig">{member.designation}</p>
+        {showEmail && <p className="fl-featured-email">{member.email}</p>}
       </div>
     </Link>
   );
 }
 
-// ── SMALL card: regular faculty ───────────────────────────────────────────────
-function SmallCard({ member }: { member: FacultyMember }) {
+// ── Regular card: all other faculty — vertical layout ─────────────────────────
+function RegularCard({ member }: { member: FacultyMember }) {
   const href        = profileHref(member);
   const showEmail   = !!(member.email?.includes('@') && !/^faculty-\d+@/i.test(member.email ?? ''));
   const displayName = `${member.title ? member.title + ' ' : ''}${member.name}`;
 
   return (
-    <Link href={href} className="fl-small-card">
-      <div className="fl-circle">
+    <Link href={href} className="fl-reg-card">
+      <div className="fl-reg-photo">
         {member.photo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={member.photo} alt={member.name} loading="lazy"/>
+          <img src={member.photo} alt={member.name} loading="lazy" />
         ) : (
-          <div className="fl-circle-avatar"><PersonIcon /></div>
+          <div className="fl-reg-avatar">
+            <PersonIcon />
+          </div>
         )}
       </div>
-      <div style={{ width: '100%' }}>
-        <p className="fl-name-sm">{displayName}</p>
-        <p className="fl-role">{member.designation}</p>
-        {showEmail && <p className="fl-email">{member.email}</p>}
+      <div className="fl-reg-info">
+        <p className="fl-reg-name">{displayName}</p>
+        <p className="fl-reg-desig">{member.designation}</p>
+        {showEmail && <p className="fl-reg-email">{member.email}</p>}
       </div>
     </Link>
   );
 }
 
-// ── Section heading — LEFT aligned ────────────────────────────────────────────
+// ── Section heading — left aligned, green underline bar ───────────────────────
 function SectionHeading({ label }: { label: string }) {
   return (
     <div style={{ marginBottom: '20px' }}>
@@ -91,7 +91,7 @@ function SectionHeading({ label }: { label: string }) {
       }}>
         {label}
       </h2>
-      <div style={{ width: 48, height: 3, background: '#006400', borderRadius: 2 }}/>
+      <div style={{ width: 48, height: 3, background: '#006400', borderRadius: 2 }} />
     </div>
   );
 }
@@ -144,33 +144,35 @@ export default async function ActiveFacultyPage() {
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
 
-            {/* Dean + Chairman — large cards, centered, max 2 per row */}
+            {/* Dean + Chairman — FeaturedCard, 2 per row, centered, max-width 600px */}
             {leadership.length > 0 && (
               <section>
                 <div style={{
                   display: 'grid',
-                  gridTemplateColumns: `repeat(${Math.min(leadership.length, 2)}, minmax(0, 260px))`,
-                  gap: '1.25rem',
-                  justifyContent: 'center',
+                  gridTemplateColumns: `repeat(${Math.min(leadership.length, 2)}, minmax(0, 1fr))`,
+                  gap: '1rem',
+                  maxWidth: 600,
                 }}>
                   {leadership.map(({ m, role }) => (
-                    <LargeCard key={m.id} member={m} roleLabel={role} />
+                    <FeaturedCard key={m.id} member={m} roleLabel={role} />
                   ))}
                 </div>
               </section>
             )}
 
-            {/* Regular faculty — 5 per row fixed */}
+            {/* Regular faculty groups — 5-col desktop, 3-col tablet, 2-col mobile */}
             {groups.map(({ designation, members }) => (
               <section key={designation} id={designation.replace(/\s+/g, '-').toLowerCase()}>
                 <SectionHeading label={designation} />
                 <div style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(5, 1fr)',
+                  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
                   gap: '0.875rem',
-                }}>
+                }}
+                  className="faculty-grid"
+                >
                   {members.map((m) => (
-                    <SmallCard key={m.id} member={m} />
+                    <RegularCard key={m.id} member={m} />
                   ))}
                 </div>
               </section>
@@ -179,6 +181,23 @@ export default async function ActiveFacultyPage() {
           </div>
         )}
       </div>
+
+      {/* Responsive grid breakpoints */}
+      <style>{`
+        .faculty-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        @media (min-width: 640px) {
+          .faculty-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+          }
+        }
+        @media (min-width: 1024px) {
+          .faculty-grid {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+          }
+        }
+      `}</style>
     </main>
   );
 }
