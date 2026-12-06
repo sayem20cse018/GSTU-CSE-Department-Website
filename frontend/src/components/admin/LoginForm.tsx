@@ -88,7 +88,7 @@ export default function LoginForm() {
             'focus:outline-none focus:ring-2 focus:ring-green-500 transition',
             errors.email
               ? 'border-red-400 focus:ring-red-500'
-              : 'border-slate-300 hover:border-slate-400',
+              : 'border-slate-300 hover:border-slate-400 focus:ring-indigo-500',
           ].join(' ')}
         />
         {errors.email && (
@@ -117,7 +117,7 @@ export default function LoginForm() {
               'focus:outline-none focus:ring-2 focus:ring-green-500 transition',
               errors.password
                 ? 'border-red-400 focus:ring-red-500'
-                : 'border-slate-300 hover:border-slate-400',
+                : 'border-slate-300 hover:border-slate-400 focus:ring-indigo-500',
             ].join(' ')}
           />
           <button
@@ -151,8 +151,8 @@ export default function LoginForm() {
         disabled={isSubmitting}
         className={[
           'w-full py-2.5 px-4 rounded-lg text-sm font-semibold transition-all',
-          'bg-green-700 text-white hover:bg-green-600 focus:outline-none focus:ring-2',
-          'focus:ring-green-500 focus:ring-offset-2 focus:ring-offset-white',
+          'bg-indigo-600 text-white hover:bg-indigo-700 focus:outline-none focus:ring-2',
+          'focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-white',
           isSubmitting ? 'opacity-60 cursor-not-allowed' : '',
         ].join(' ')}
       >
