@@ -27,9 +27,16 @@ async function fetchBrand() {
   } catch { return null; }
 }
 
-export default function Sidebar({ isOpen, onClose, accent = '#16a34a' }: SidebarProps) {
-  const pathname       = usePathname();
-  const searchParams   = useSearchParams();
+const SB = '#172554';          // sidebar bg
+const SB_ACTIVE = '#2563EB';   // active item blue
+const SB_FG = '#cbd5e1';       // default text
+const SB_FG_MUT = '#64748b';   // group label text
+const SB_HOVER = '#1e3a8a';    // hover bg
+const SB_BORDER = 'rgba(255,255,255,0.07)';
+
+export default function Sidebar({ isOpen, onClose, accent = '#2563EB' }: SidebarProps) {
+  const pathname     = usePathname();
+  const searchParams = useSearchParams();
   const { admin, hasPermission } = useAuth();
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const [brand, setBrand] = useState<{ name: string; logo: string } | null>(null);
@@ -72,7 +79,7 @@ export default function Sidebar({ isOpen, onClose, accent = '#16a34a' }: Sidebar
   return (
     <>
       {isOpen && (
-        <div className="fixed inset-0 z-20 bg-black/40 backdrop-blur-sm lg:hidden"
+        <div className="fixed inset-0 z-20 bg-black/50 backdrop-blur-sm lg:hidden"
           onClick={onClose} aria-hidden="true"/>
       )}
 
@@ -82,113 +89,121 @@ export default function Sidebar({ isOpen, onClose, accent = '#16a34a' }: Sidebar
           'lg:translate-x-0 lg:static lg:z-auto',
           isOpen ? 'translate-x-0' : '-translate-x-full',
         )}
-        style={{
-          width: '256px',
-          background: 'var(--admin-sidebar-bg, #111827)',
-          borderRight: '1px solid var(--admin-sidebar-border, #1f2937)',
-        }}
+        style={{ width: '240px', background: SB, borderRight: `1px solid ${SB_BORDER}` }}
       >
-        {/* Brand — uses accent color gradient */}
-        <div className="shrink-0 border-b" style={{ borderColor: 'var(--admin-sidebar-border, #1f2937)', background: `linear-gradient(135deg, ${accent}22, transparent)` }}>
-          <div className="flex items-center gap-3 px-4 py-3.5">
-            <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 overflow-hidden ring-1"
-              style={{ background: `linear-gradient(135deg, ${accent}, ${accent}cc)`, borderColor: accent }}>
+        {/* ── Brand ── */}
+        <div style={{ borderBottom: `1px solid ${SB_BORDER}`, padding: '16px 16px 14px' }}>
+          <div className="flex items-center gap-3">
+            <div style={{
+              width: 40, height: 40, borderRadius: 10, flexShrink: 0, overflow: 'hidden',
+              background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center',
+              border: '1px solid rgba(255,255,255,0.15)',
+            }}>
               {brand?.logo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={brand.logo} alt="" className="w-full h-full object-contain p-0.5"/>
+                <img src={brand.logo} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain', padding: 3 }}/>
               ) : (
-                <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg style={{ width: 20, height: 20, color: '#93c5fd' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
                     d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                 </svg>
               )}
             </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-bold leading-none truncate" style={{ color: 'var(--admin-sidebar-fg)' }}>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <p style={{ color: '#fff', fontWeight: 700, fontSize: '0.875rem', lineHeight: 1.2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {brand?.name ?? 'GSTU CSE'}
               </p>
-              <p className="text-[10px] mt-0.5 font-medium" style={{ color: accent }}>Admin Panel</p>
+              <p style={{ color: '#93c5fd', fontSize: '0.7rem', marginTop: 2, fontWeight: 500 }}>Admin Panel</p>
             </div>
-            <button onClick={onClose}
-              className="lg:hidden p-1.5 rounded-lg hover:bg-white/10 transition"
-              style={{ color: 'var(--admin-sidebar-fg)' }}
-              aria-label="Close menu">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <button onClick={onClose} className="lg:hidden" style={{ color: SB_FG, padding: 4 }} aria-label="Close menu">
+              <svg style={{ width: 16, height: 16 }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12"/>
               </svg>
             </button>
           </div>
         </div>
 
-        {/* Nav */}
-        <nav className="flex-1 overflow-y-auto py-3 px-2">
+        {/* ── Nav ── */}
+        <nav style={{ flex: 1, overflowY: 'auto', padding: '12px 8px' }}>
           {NAV_GROUPS.map(group => {
             const visible = group.items.filter(item =>
               item.permission ? hasPermission(item.permission) : true
             );
             if (!visible.length) return null;
             const isCollapsed = collapsed.has(group.group);
-            const hasActive   = visible.some(item => isItemActive(item.href));
 
             return (
-              <div key={group.group} className="mb-1">
+              <div key={group.group} style={{ marginBottom: 4 }}>
+                {/* Group label */}
                 <button
                   onClick={() => toggle(group.group)}
-                  className={cn(
-                    'w-full flex items-center justify-between px-3 py-1.5 text-left rounded transition',
-                    'text-[10px] font-bold uppercase tracking-widest',
-                  )}
-                  style={{ color: hasActive ? accent : 'var(--admin-sidebar-fg)' }}
+                  style={{
+                    width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                    padding: '6px 12px', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer',
+                    color: SB_FG_MUT, fontSize: '0.65rem', fontWeight: 700,
+                    letterSpacing: '0.1em', textTransform: 'uppercase',
+                  }}
                 >
                   {group.group}
-                  <svg className={cn('w-3 h-3 transition-transform', isCollapsed ? '-rotate-90' : '')}
+                  <svg style={{ width: 10, height: 10, transform: isCollapsed ? 'rotate(-90deg)' : 'none', transition: 'transform 0.2s', flexShrink: 0 }}
                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7"/>
                   </svg>
                 </button>
 
                 {!isCollapsed && (
-                  <ul className="mt-0.5 space-y-0.5">
+                  <ul style={{ listStyle: 'none', margin: '2px 0 0', padding: 0 }}>
                     {visible.map(item => {
                       const active = isItemActive(item.href);
                       return (
                         <li key={item.href}>
-                          <Link href={item.href} onClick={onClose}
-                            className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-all"
-                            style={active ? {
-                              background: `color-mix(in srgb, ${accent} 15%, transparent)`,
-                              color: accent,
-                              fontWeight: 600,
-                              borderLeft: `2px solid ${accent}`,
-                              paddingLeft: '0.625rem',
-                            } : {
-                              color: 'var(--admin-sidebar-fg)',
+                          <Link
+                            href={item.href}
+                            onClick={onClose}
+                            className={cn('flex items-center gap-2.5 text-sm transition-all duration-150')}
+                            style={{
+                              padding: '8px 12px',
+                              borderRadius: 8,
+                              marginBottom: 1,
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: 10,
+                              fontSize: '0.84rem',
+                              fontWeight: active ? 600 : 400,
+                              color: active ? '#fff' : SB_FG,
+                              background: active ? SB_ACTIVE : 'transparent',
+                              textDecoration: 'none',
                             }}
-                            onMouseEnter={(e) => {
+                            onMouseEnter={e => {
                               if (!active) {
-                                e.currentTarget.style.background = 'rgba(255,255,255,0.05)';
+                                e.currentTarget.style.background = SB_HOVER;
                                 e.currentTarget.style.color = '#fff';
                               }
                             }}
-                            onMouseLeave={(e) => {
+                            onMouseLeave={e => {
                               if (!active) {
                                 e.currentTarget.style.background = 'transparent';
-                                e.currentTarget.style.color = 'var(--admin-sidebar-fg)';
+                                e.currentTarget.style.color = SB_FG;
                               }
                             }}
                           >
-                            <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor"
-                              viewBox="0 0 24 24" strokeWidth={active ? 2.2 : 1.75}
-                              style={{ color: active ? accent : 'currentColor' }}
-                              aria-hidden="true">
+                            <svg style={{ width: 16, height: 16, flexShrink: 0, color: active ? '#fff' : '#94a3b8' }}
+                              fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                              strokeWidth={active ? 2.2 : 1.75} aria-hidden="true">
                               {item.icon.split(' M').map((part, i) => (
                                 <path key={i} strokeLinecap="round" strokeLinejoin="round"
                                   d={i === 0 ? part : 'M' + part}/>
                               ))}
                             </svg>
-                            <span className="truncate">{item.label}</span>
+                            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                              {item.label}
+                            </span>
                             {item.badge && (
-                              <span className="ml-auto text-[9px] font-bold bg-red-500 text-white px-1.5 py-0.5 rounded-full shrink-0">
+                              <span style={{
+                                marginLeft: 'auto', fontSize: '0.6rem', fontWeight: 700,
+                                background: '#ef4444', color: '#fff',
+                                padding: '1px 6px', borderRadius: 999, flexShrink: 0,
+                              }}>
                                 {item.badge}
                               </span>
                             )}
@@ -203,29 +218,27 @@ export default function Sidebar({ isOpen, onClose, accent = '#16a34a' }: Sidebar
           })}
         </nav>
 
-        {/* Footer */}
-        <div className="shrink-0 px-3 py-3 border-t"
-          style={{ borderColor: 'var(--admin-sidebar-border, #1f2937)', background: 'color-mix(in srgb, var(--admin-sidebar-bg, #111827) 80%, #000)' }}>
-          <div className="flex items-center gap-2.5 px-1">
-            <div
-              className="w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-xs font-bold text-white ring-2"
-              style={{ background: `linear-gradient(135deg, ${accent}, ${accent}cc)`, borderColor: accent }}
-            >
+        {/* ── Footer ── */}
+        <div style={{ borderTop: `1px solid ${SB_BORDER}`, padding: '12px 16px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div style={{
+              width: 32, height: 32, borderRadius: '50%', flexShrink: 0,
+              background: '#2563EB', display: 'flex', alignItems: 'center',
+              justifyContent: 'center', fontSize: '0.75rem', fontWeight: 700, color: '#fff',
+            }}>
               {admin?.name?.charAt(0).toUpperCase() ?? 'A'}
             </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-xs font-semibold truncate" style={{ color: 'var(--admin-sidebar-fg)' }}>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <p style={{ color: '#fff', fontSize: '0.78rem', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {admin?.name ?? 'Admin'}
               </p>
-              <p className="text-[10px] capitalize truncate" style={{ color: 'var(--admin-sidebar-fg)', opacity: 0.6 }}>
+              <p style={{ color: SB_FG_MUT, fontSize: '0.68rem', textTransform: 'capitalize' }}>
                 {admin?.role?.replace('_', ' ') ?? 'administrator'}
               </p>
             </div>
-            <Link href="/admin/settings"
-              title="Settings"
-              className="transition p-1.5 rounded-lg hover:bg-white/10"
-              style={{ color: 'var(--admin-sidebar-fg)' }}>
-              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <Link href="/admin/settings" title="Settings"
+              style={{ color: SB_FG_MUT, padding: 4, borderRadius: 6, flexShrink: 0 }}>
+              <svg style={{ width: 14, height: 14 }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
                   d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
               </svg>

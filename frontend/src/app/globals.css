@@ -40,11 +40,11 @@
   /* â”€â”€ Admin panel variables (driven by ThemeContext) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
   --admin-bg:          #f8fafc;
   --admin-content-bg:  #f8fafc;
-  --admin-sidebar-bg:  #1e1b4b;
-  --admin-sidebar-fg:  #c7d2fe;
-  --admin-sidebar-active-bg: rgba(129, 140, 248, 0.18);
-  --admin-sidebar-active-fg: #a5b4fc;
-  --admin-sidebar-border: rgba(255,255,255,0.08);
+  --admin-sidebar-bg:  #172554;
+  --admin-sidebar-fg:  #cbd5e1;
+  --admin-sidebar-active-bg: #2563EB;
+  --admin-sidebar-active-fg: #ffffff;
+  --admin-sidebar-border: rgba(255,255,255,0.07);
   --admin-topbar-bg:    #ffffff;
   --admin-topbar-fg:    #1e293b;
   --admin-topbar-border: #e2e8f0;
