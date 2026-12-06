@@ -81,6 +81,8 @@ export async function fetchSettings(): Promise<SiteSettings> {
       ?? 'http://localhost:4000/api';
     const r = await fetch(`${api}/settings`, {
       cache: 'no-store',  // settings is small enough to fetch fresh — avoids 2MB cache limit error
+      // 8s timeout — prevents Vercel function timeout when Render.com backend is cold-starting
+      signal: AbortSignal.timeout(8000),
     });
     if (!r.ok) return SETTINGS_FALLBACK;
     const d = await r.json() as { data?: SiteSettings; success?: boolean } | SiteSettings;

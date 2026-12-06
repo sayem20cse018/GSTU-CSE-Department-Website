@@ -1,6 +1,7 @@
 // No caching for public layout — always serve fresh content
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
+export const maxDuration = 25;
 
 import SiteHeader  from '@/components/layout/SiteHeader';
 import Navbar      from '@/components/layout/Navbar';
