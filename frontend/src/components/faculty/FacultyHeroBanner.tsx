@@ -21,9 +21,6 @@ export default function FacultyHeroBanner({ title = 'Faculty & Staff', subtitle 
         <rect width="100%" height="100%" fill="url(#fhb-circuit)"/>
       </svg>
       <div className="container-custom" style={{ maxWidth: 1100, position: 'relative', textAlign: 'center' }}>
-        <p style={{ fontFamily: RS, fontWeight: 400, fontSize: '0.75rem', color: 'rgba(134,239,172,0.8)', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: 8 }}>
-          GSTU · Department of CSE
-        </p>
         <h1 style={{ fontFamily: RS, fontWeight: 700, fontSize: 'clamp(1.8rem,5vw,2.8rem)', color: '#ffffff', margin: '0 0 8px' }}>
           {title}
         </h1>

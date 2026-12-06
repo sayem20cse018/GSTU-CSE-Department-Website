@@ -1,9 +1,5 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
-import SiteHeader               from '@/components/layout/SiteHeader';
-import Navbar                   from '@/components/layout/Navbar';
-import Footer                   from '@/components/layout/Footer';
-import ScrollToTop              from '@/components/ui/ScrollToTop';
 import HeroSlider, { type ApiSlide } from '@/components/sections/HeroSlider';
 import AboutSection             from '@/components/sections/AboutSection';
 import ChairmanMessage          from '@/components/sections/ChairmanMessage';
@@ -58,53 +54,47 @@ export default async function HomePage() {
   const heroSlides = await fetchHeroSlides();
 
   return (
-    <>
-      <SiteHeader />
-      <Navbar />
-      <main>
-        {/* Hero is above the fold — render immediately, no Suspense */}
-        <HeroSlider initialSlides={heroSlides} />
+    <main>
+      {/* Hero is above the fold — render immediately, no Suspense */}
+      <HeroSlider initialSlides={heroSlides} />
 
-        {/* Sections stream in as they resolve, so the page starts painting fast */}
-        <Suspense fallback={<SectionSkeleton />}>
-          <AboutSection />
-        </Suspense>
+      {/* Sections stream in as they resolve, so the page starts painting fast */}
+      <Suspense fallback={<SectionSkeleton />}>
+        <AboutSection />
+      </Suspense>
 
-        <Suspense fallback={<SectionSkeleton />}>
-          <ChairmanMessage />
-        </Suspense>
+      <Suspense fallback={<SectionSkeleton />}>
+        <ChairmanMessage />
+      </Suspense>
 
-        <Suspense fallback={<SectionSkeleton />}>
-          <AcademicProgramsSection />
-        </Suspense>
+      <Suspense fallback={<SectionSkeleton />}>
+        <AcademicProgramsSection />
+      </Suspense>
 
-        <Suspense fallback={<SectionSkeleton />}>
-          <NoticesSection />
-        </Suspense>
+      <Suspense fallback={<SectionSkeleton />}>
+        <NoticesSection />
+      </Suspense>
 
-        <Suspense fallback={<SectionSkeleton />}>
-          <NewsSection />
-        </Suspense>
+      <Suspense fallback={<SectionSkeleton />}>
+        <NewsSection />
+      </Suspense>
 
-        <Suspense fallback={<SectionSkeleton />}>
-          <AchievementsSection />
-        </Suspense>
+      <Suspense fallback={<SectionSkeleton />}>
+        <AchievementsSection />
+      </Suspense>
 
-        <Suspense fallback={<SectionSkeleton />}>
-          <UpcomingEventsSection />
-        </Suspense>
+      <Suspense fallback={<SectionSkeleton />}>
+        <UpcomingEventsSection />
+      </Suspense>
 
-        {/* Client-side sections — no Suspense needed, they mount immediately */}
-        <ClubsSection />
+      {/* Client-side sections — no Suspense needed, they mount immediately */}
+      <ClubsSection />
 
-        <Suspense fallback={<SectionSkeleton />}>
-          <FacultyPreview />
-        </Suspense>
+      <Suspense fallback={<SectionSkeleton />}>
+        <FacultyPreview />
+      </Suspense>
 
-        <DepartmentStats />
-      </main>
-      <Footer />
-      <ScrollToTop />
-    </>
+      <DepartmentStats />
+    </main>
   );
 }

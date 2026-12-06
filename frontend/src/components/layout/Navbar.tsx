@@ -194,6 +194,8 @@ export default function Navbar() {
         ref={navRef}
         className="relative z-[9999] transition-all duration-300"
         style={{
+          position: 'sticky',
+          top: 0,
           background: '#ffffff',
           borderBottom: '1px solid rgba(0,0,0,0.08)',
           boxShadow: scrolled ? '0 2px 16px rgba(0,0,0,0.10)' : 'none',

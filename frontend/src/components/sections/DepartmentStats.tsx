@@ -87,11 +87,10 @@ export default function DepartmentStats() {
     <section ref={ref} className="stats-section" aria-label="Department Statistics">
       <div className="container-custom">
         <div className="flex items-center gap-4 mb-5">
-          <h2 className="text-xl sm:text-2xl font-bold uppercase tracking-wide whitespace-nowrap text-white"
-            style={{ fontFamily: 'var(--font-oswald)' }}>
+          <h2 className="section-heading">
             Department Statistics
           </h2>
-          <div className="flex-1 h-[2px]" style={{ background: 'rgba(255,255,255,0.25)' }} aria-hidden="true" />
+          <div className="flex-1 h-[2px]" style={{ background: '#1a7a3c' }} aria-hidden="true" />
         </div>
 
         <div className={`stats-grid stats-count-${Math.min(visible.length, 6)}`}>

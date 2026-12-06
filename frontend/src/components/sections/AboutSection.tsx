@@ -74,19 +74,22 @@ export default async function AboutSection() {
     <section className="section-py about-cse-bg" aria-labelledby="about-heading" style={{ position: 'relative', overflow: 'hidden' }}>
       {/* ── Animated CSE background (behind all content, z-index 0) ── */}
       <div className="about-cse-canvas" aria-hidden="true">
+        {/* Vertical scan line — live terminal sweep */}
+        <div className="about-scanline"/>
+
         {/* Circuit lines SVG */}
         <svg className="about-circuit" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
           {/* Horizontal traces */}
-          <path d="M0 150 H200 V250 H500 V180 H800 V250 H1200" stroke="#16a34a" strokeWidth="1" fill="none" strokeDasharray="6,4" opacity="0.18"/>
-          <path d="M0 400 H150 V350 H400 V420 H700 V350 H1000 V380 H1200" stroke="#16a34a" strokeWidth="1" fill="none" strokeDasharray="6,4" opacity="0.14"/>
-          <path d="M200 0 V120 H350 V200 H280 V300" stroke="#16a34a" strokeWidth="0.8" fill="none" strokeDasharray="4,6" opacity="0.12"/>
-          <path d="M900 0 V80 H1050 V160 H980 V280 H1100 V400" stroke="#16a34a" strokeWidth="0.8" fill="none" strokeDasharray="4,6" opacity="0.12"/>
+          <path d="M0 150 H200 V250 H500 V180 H800 V250 H1200" stroke="#16a34a" strokeWidth="1.5" fill="none" strokeDasharray="6,4" opacity="0.4"/>
+          <path d="M0 400 H150 V350 H400 V420 H700 V350 H1000 V380 H1200" stroke="#16a34a" strokeWidth="1.5" fill="none" strokeDasharray="6,4" opacity="0.32"/>
+          <path d="M200 0 V120 H350 V200 H280 V300" stroke="#16a34a" strokeWidth="1.2" fill="none" strokeDasharray="4,6" opacity="0.28"/>
+          <path d="M900 0 V80 H1050 V160 H980 V280 H1100 V400" stroke="#16a34a" strokeWidth="1.2" fill="none" strokeDasharray="4,6" opacity="0.28"/>
           {/* Nodes */}
           {[[200,150],[500,250],[800,180],[150,400],[700,350],[350,120],[900,80]].map(([cx,cy],i) => (
-            <circle key={i} cx={cx} cy={cy} r="4" fill="#16a34a" opacity="0.25"/>
+            <circle key={i} cx={cx} cy={cy} r="4" fill="#16a34a" opacity="0.55"/>
           ))}
           {[[200,150],[500,250],[800,180],[150,400],[700,350]].map(([cx,cy],i) => (
-            <circle key={`pulse-${i}`} cx={cx} cy={cy} r="8" fill="none" stroke="#16a34a" strokeWidth="1" opacity="0.15" className="about-node-pulse"/>
+            <circle key={`pulse-${i}`} cx={cx} cy={cy} r="8" fill="none" stroke="#16a34a" strokeWidth="1.5" opacity="0.4" className="about-node-pulse"/>
           ))}
         </svg>
 

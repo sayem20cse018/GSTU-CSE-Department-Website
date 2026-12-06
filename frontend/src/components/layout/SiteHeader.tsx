@@ -68,8 +68,7 @@ export default async function SiteHeader() {
             <p style={{ fontFamily:'var(--font-montserrat)', fontWeight:700, fontSize:'0.68rem', letterSpacing:'0.18em', textTransform:'uppercase', color:'#4b5563', lineHeight: 1.1, marginBottom: '3px' }}>
               {s.showDeptPrefix !== false ? 'Department of' : ''}
             </p>
-            <p className="dept-live-name"
-              style={{ fontFamily, fontWeight:900, fontSize:'1.65rem', letterSpacing:'-0.01em', textTransform:'uppercase', lineHeight: 1.15 }}>
+            <p style={{ fontFamily, fontWeight:900, fontSize:'1.65rem', letterSpacing:'-0.01em', color: accentColor, textTransform:'uppercase', lineHeight: 1.15 }}>
               {deptCore}
             </p>
             <p style={{ fontFamily:'var(--font-montserrat)', fontWeight:800, fontSize:'0.80rem', letterSpacing:'0.08em', textTransform:'uppercase', color:'#111827', lineHeight: 1.1, marginTop: '4px' }}>
@@ -171,7 +170,7 @@ export default async function SiteHeader() {
           </div>
           <div>
             <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-slate-400" style={{ fontFamily: 'var(--font-montserrat)' }}>Dept. of</p>
-            <p className="font-black leading-tight uppercase text-sm dept-live-name" style={{ fontFamily }}>{deptCore}</p>
+            <p className="font-black leading-tight uppercase text-sm" style={{ fontFamily, color: accentColor }}>{deptCore}</p>
             <p className="text-[9px] font-semibold text-slate-400 uppercase tracking-wider" style={{ fontFamily: 'var(--font-montserrat)' }}>{s.universityShortName}</p>
           </div>
         </Link>
@@ -208,7 +207,7 @@ export default async function SiteHeader() {
           {(s as unknown as Record<string,boolean>).showDeptPrefix !== false && (
             <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-slate-400" style={{ fontFamily: 'var(--font-montserrat)', lineHeight: 1 }}>Department of</p>
           )}
-          <p className="font-black uppercase leading-tight text-base dept-live-name" style={{ fontFamily, lineHeight: 1.1 }}>
+          <p className="font-black uppercase leading-tight text-base" style={{ fontFamily, color: accentColor, lineHeight: 1.1 }}>
             {deptCore}
           </p>
           <p className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider" style={{ fontFamily: 'var(--font-montserrat)' }}>

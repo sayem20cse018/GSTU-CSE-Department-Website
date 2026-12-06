@@ -20,12 +20,12 @@ function FeaturedCard({ member, roleLabel }: { member: FacultyMember; roleLabel:
   const showEmail = !!(member.email?.includes('@') && !/^faculty-\d+@/i.test(member.email ?? ''));
   return (
     <Link href={href} className="fl-feat">
-      {/* Square photo — full portrait, fixed aspect ratio */}
-      <div style={{ position: 'relative', width: '100%', aspectRatio: '1/1', background: '#111827', overflow: 'hidden' }}>
+      {/* Photo area — FULL image always visible (object-fit: contain) */}
+      <div style={{ position: 'relative', width: '100%', height: 300, background: '#f8fafc', overflow: 'hidden', borderBottom: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         {member.photo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={member.photo} alt={member.name} loading="lazy"
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top' }}/>
+            style={{ maxWidth: '100%', maxHeight: '100%', width: 'auto', height: '100%', objectFit: 'contain', objectPosition: 'center' }}/>
         ) : (
           <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#1e293b' }}>
             <PersonIcon size={72}/>
@@ -66,10 +66,8 @@ function CircleCard({ member, badge }: { member: FacultyMember; badge?: string }
 
 function SectionHead({ label }: { label: string }) {
   return (
-    <div style={{ marginBottom: 16 }}>
-      <h2 style={{ fontFamily: RS, fontWeight: 700, fontSize: '1.1rem', color: '#1a1a1a', margin: '0 0 4px', display: 'block', paddingBottom: 6, borderBottom: '3px solid #006400' }}>
-        {label}
-      </h2>
+    <div style={{ marginBottom: 18, width: '100%' }}>
+      <h2 className="fl-heading">{label}</h2>
     </div>
   );
 }
@@ -121,9 +119,6 @@ export default function FacultyClientPage({ leadership, groups }: PageProps) {
           }}>{txt}</span>
         ))}
         <div className="container-custom" style={{ maxWidth: 1100, position: 'relative', textAlign: 'center' }}>
-          <p style={{ fontFamily: 'var(--font-roboto-slab), Georgia, serif', fontWeight: 400, fontSize: '0.75rem', color: 'rgba(134,239,172,0.8)', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: 8 }}>
-            GSTU · Department of CSE
-          </p>
           <h1 style={{ fontFamily: 'var(--font-roboto-slab), Georgia, serif', fontWeight: 700, fontSize: 'clamp(1.8rem,5vw,2.8rem)', color: '#ffffff', margin: '0 0 8px', letterSpacing: '-0.01em' }}>
             Faculty &amp; Staff
           </h1>
