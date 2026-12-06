@@ -7,9 +7,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ACCESS_COOKIE } from '@/lib/auth/cookies';
 
-const BACKEND = process.env.BACKEND_URL ?? process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api';
-
 export async function GET(req: NextRequest) {
+  // Read at runtime so Vercel env vars are always picked up
+  const BACKEND = process.env.BACKEND_URL ?? process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api';
   const accessToken = req.cookies.get(ACCESS_COOKIE)?.value;
 
   if (!accessToken) {

@@ -7,11 +7,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { setAuthCookies } from '@/lib/auth/cookies';
 
-// BACKEND_URL is a server-only env var — safe for server-side API routes.
-// NEXT_PUBLIC_API_URL is a build-time client var and must NOT be used here.
-const BACKEND = process.env.BACKEND_URL ?? process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api';
-
 export async function POST(req: NextRequest) {
+  // Read at runtime (not module-level) so Vercel env vars are always picked up
+  const BACKEND = process.env.BACKEND_URL ?? process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api';
+
   try {
     const body = await req.json() as { email?: string; password?: string };
 

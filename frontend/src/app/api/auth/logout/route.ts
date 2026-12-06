@@ -7,9 +7,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ACCESS_COOKIE, clearAuthCookies } from '@/lib/auth/cookies';
 
-const BACKEND = process.env.BACKEND_URL ?? process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api';
-
 export async function POST(req: NextRequest) {
+  const BACKEND = process.env.BACKEND_URL ?? process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api';
   const accessToken = req.cookies.get(ACCESS_COOKIE)?.value;
 
   // Best-effort: notify the backend even if there's no token

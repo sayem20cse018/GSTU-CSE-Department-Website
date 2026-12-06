@@ -12,15 +12,11 @@
  */
 import { NextRequest, NextResponse } from 'next/server';
 
-const BACKEND =
-  process.env.BACKEND_URL ??
-  process.env.NEXT_PUBLIC_API_URL ??
-  'http://localhost:4000/api';
-
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ path: string[] }> },
 ) {
+  const BACKEND = process.env.BACKEND_URL ?? process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api';
   const { path } = await params;
   const backendPath = path.join('/');
 

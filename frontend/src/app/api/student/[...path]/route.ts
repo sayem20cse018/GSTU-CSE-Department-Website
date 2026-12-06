@@ -8,11 +8,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 
-const BACKEND =
-  process.env.BACKEND_URL ??
-  process.env.NEXT_PUBLIC_API_URL ??
-  'http://localhost:4000/api';
-
 const STUDENT_COOKIE = 'cse_student';
 const IS_PROD = process.env.NODE_ENV === 'production';
 
@@ -21,15 +16,16 @@ const COOKIE_OPTS = {
   secure:   IS_PROD,
   sameSite: 'lax' as const,
   path:     '/',
-  maxAge:   7 * 24 * 60 * 60, // 7 days in seconds
+  maxAge:   7 * 24 * 60 * 60,
 } as const;
 
 async function handler(
   req: NextRequest,
   { params }: { params: Promise<{ path: string[] }> },
 ) {
+  const BACKEND = process.env.BACKEND_URL ?? process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api';
   const { path } = await params;
-  const action   = path[path.length - 1]; // login | register | logout | me | heartbeat
+  const action   = path[path.length - 1];
   const backendUrl = `${BACKEND}/students/${path.join('/')}`;
 
   // Forward existing student cookie to backend for session validation
