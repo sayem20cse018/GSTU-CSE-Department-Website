@@ -8,13 +8,12 @@ import ImageUpload from '@/components/admin/ui/ImageUpload';
 import type { SiteSettings } from '@/lib/api/settings';
 import { SETTINGS_FALLBACK } from '@/lib/api/settings';
 
-type Tab = 'department' | 'vision' | 'history' | 'photos' | 'chairman';
+type Tab = 'department' | 'vision' | 'history' | 'chairman';
 
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'department', label: 'About Dept',     icon: '🏛️' },
   { id: 'vision',     label: 'Vision/Mission', icon: '🎯' },
   { id: 'history',    label: 'History',        icon: '📜' },
-  { id: 'photos',     label: 'Photos',         icon: '📸' },
   { id: 'chairman',   label: "Chairman",       icon: '👤' },
 ];
 
@@ -116,31 +115,7 @@ export default function AboutAdminPage() {
                 placeholder="The department was founded in 2011…" className={taCls}/></div>
           </>)}
 
-          {tab === 'photos' && (<>
-            <p className={sec}>About Section Photos — shown in homepage grid (top-left is largest)</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {([
-                { num: 'Photo 1', pos: 'Large top-left',    imgKey: 'aboutImage1' },
-                { num: 'Photo 2', pos: 'Small top-right',   imgKey: 'aboutImage2' },
-                { num: 'Photo 3', pos: 'Small bottom-right',imgKey: 'aboutImage3' },
-                { num: 'Photo 4', pos: 'Wide bottom',       imgKey: 'aboutImage4' },
-              ] as { num: string; pos: string; imgKey: keyof SiteSettings }[]).map(({ num, pos, imgKey }) => (
-                <div key={imgKey} className="border border-slate-200 rounded-xl p-4 space-y-3 bg-slate-50/50">
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-bold text-slate-900">{num}</span>
-                    <span className="text-[10px] text-slate-400 bg-white border border-slate-200 px-2 py-0.5 rounded-full">{pos}</span>
-                  </div>
-                  <ImageUpload
-                    label="Photo"
-                    value={(form[imgKey] as string) ?? ''}
-                    onChange={v => F(imgKey, v === '__CLEAR__' ? '__CLEAR__' : v)}
-                    hint="Recommended: 800×600px or larger"
-                  />
-                </div>
-              ))}
-            </div>
-            <p className="text-xs text-slate-400 mt-1">Images are auto-compressed (canvas resize). Leave empty to use placeholder.</p>
-          </>)}
+          {/* Photos tab removed — About section now uses circuit illustration, no images */}
 
           {tab === 'chairman' && (<>
             <p className={sec}>Chairman&apos;s Message — homepage + /about/chairman</p>
