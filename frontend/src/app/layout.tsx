@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono, Oswald, Montserrat, Noto_Sans_Bengali } from 'next/font/google';
+import { Inter, JetBrains_Mono, Oswald, Montserrat, Noto_Sans_Bengali, Roboto_Slab } from 'next/font/google';
 import { Suspense } from 'react';
 import './globals.css';
 import { AuthProvider }        from '@/context/AuthContext';
@@ -38,6 +38,14 @@ const montserrat = Montserrat({
   subsets: ['latin'],
   display: 'swap',
   weight: ['400', '500', '600', '700', '800'],
+  preload: false,
+});
+
+const robotoSlab = Roboto_Slab({
+  variable: '--font-roboto-slab',
+  subsets: ['latin'],
+  display: 'swap',
+  weight: ['400', '500', '600', '700'],
   preload: false,
 });
 
@@ -82,7 +90,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="bn" className={`${inter.variable} ${jetbrainsMono.variable} ${oswald.variable} ${montserrat.variable} ${notoSansBengali.variable} scroll-smooth`}>
+    <html lang="bn" className={`${inter.variable} ${jetbrainsMono.variable} ${oswald.variable} ${montserrat.variable} ${notoSansBengali.variable} ${robotoSlab.variable} scroll-smooth`}>
       <body className="min-h-screen flex flex-col bg-white text-slate-900 antialiased"
         style={{ fontFamily: 'var(--font-inter), system-ui, -apple-system, sans-serif' }}>
         <AuthProvider>

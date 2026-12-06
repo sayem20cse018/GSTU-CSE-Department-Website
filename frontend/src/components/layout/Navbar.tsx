@@ -87,12 +87,15 @@ function DropdownPortal({
 const ITEM_BASE = [
   'relative flex items-center gap-1',
   'px-3 h-[3.25rem]',
-  'text-[0.82rem] font-extrabold whitespace-nowrap',
+  'text-[0.82rem] whitespace-nowrap',
   'transition-colors duration-200',
   'after:absolute after:bottom-0 after:left-0 after:h-[2.5px] after:w-full',
   'after:scale-x-0 after:origin-left after:transition-transform after:duration-250',
   'hover:after:scale-x-100',
 ].join(' ');
+
+// Roboto Slab font for navbar
+const NAV_FONT = { fontFamily: 'var(--font-roboto-slab), Georgia, serif', fontWeight: 700 } as const;
 
 // ─── Main Navbar ─────────────────────────────────────────────────────────────
 export default function Navbar() {
@@ -222,7 +225,7 @@ export default function Navbar() {
                       onClick={() => openDropdown(link.label)}
                       aria-expanded={isOpen}
                       aria-haspopup="true"
-                      style={itemStyle(isActive, isOpen)}
+                      style={{ ...itemStyle(isActive, isOpen), ...NAV_FONT }}
                       className={cn(commonCls, 'group')}
                       onMouseEnter={e => { if (!isActive && !isOpen) e.currentTarget.style.color = '#1a7a3c'; }}
                       onMouseLeave={e => { if (!isActive && !isOpen) e.currentTarget.style.color = '#1a1a1a'; }}
@@ -239,7 +242,7 @@ export default function Navbar() {
                 return (
                   <Link key={link.href} href={link.href}
                     aria-current={pathname === link.href ? 'page' : undefined}
-                    style={itemStyle(isActive)}
+                    style={{ ...itemStyle(isActive), ...NAV_FONT }}
                     className={commonCls}
                     onMouseEnter={e => { if (!isActive) e.currentTarget.style.color = '#1a7a3c'; }}
                     onMouseLeave={e => { if (!isActive) e.currentTarget.style.color = '#1a1a1a'; }}>
