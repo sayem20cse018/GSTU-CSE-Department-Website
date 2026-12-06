@@ -20,7 +20,8 @@ function FeaturedCard({ member, roleLabel }: { member: FacultyMember; roleLabel:
   const showEmail = !!(member.email?.includes('@') && !/^faculty-\d+@/i.test(member.email ?? ''));
   return (
     <Link href={href} className="fl-feat">
-      <div style={{ position: 'relative', width: '100%', paddingTop: '100%', background: '#111827', overflow: 'hidden', borderRadius: '8px 8px 0 0' }}>
+      {/* Square photo — full portrait, fixed aspect ratio */}
+      <div style={{ position: 'relative', width: '100%', aspectRatio: '1/1', background: '#111827', overflow: 'hidden' }}>
         {member.photo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={member.photo} alt={member.name} loading="lazy"
@@ -94,15 +95,41 @@ export default function FacultyClientPage({ leadership, groups }: PageProps) {
   return (
     <main style={{ background: '#f8f9fa', minHeight: '100vh', paddingBottom: '3rem' }}>
 
-      {/* Hero banner */}
-      <div style={{ background: 'linear-gradient(135deg,#f0f4f8 0%,#e8f0e9 50%,#f0f4f8 100%)', borderBottom: '1px solid #e2e8f0', padding: '28px 0 24px', position: 'relative', overflow: 'hidden' }}>
+      {/* Hero banner — CSE themed with tech background */}
+      <div style={{ position: 'relative', overflow: 'hidden', background: 'linear-gradient(135deg, #0f172a 0%, #1e3a5f 40%, #0f4a20 100%)', padding: '32px 0 28px' }}>
+        {/* Circuit background pattern */}
         <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0.08 }} aria-hidden="true">
-          <defs><pattern id="fp-dot" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#006400"/></pattern></defs>
-          <rect width="100%" height="100%" fill="url(#fp-dot)"/>
+          <defs>
+            <pattern id="fp-circuit" width="60" height="60" patternUnits="userSpaceOnUse">
+              <path d="M10 10 H50 V50 H10 Z" stroke="white" strokeWidth="0.5" fill="none"/>
+              <circle cx="10" cy="10" r="2" fill="white"/>
+              <circle cx="50" cy="10" r="2" fill="white"/>
+              <circle cx="10" cy="50" r="2" fill="white"/>
+              <circle cx="50" cy="50" r="2" fill="white"/>
+              <line x1="30" y1="0" x2="30" y2="10" stroke="white" strokeWidth="0.5"/>
+              <line x1="0" y1="30" x2="10" y2="30" stroke="white" strokeWidth="0.5"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#fp-circuit)"/>
         </svg>
+        {/* Binary digits decoration */}
+        {['01','10','1','001','110','01010'].map((txt, i) => (
+          <span key={i} aria-hidden="true" style={{
+            position: 'absolute', fontFamily: 'monospace', fontSize: '10px', color: 'rgba(74,222,128,0.4)',
+            top: `${10 + i * 15}%`, left: `${3 + i * 16}%`,
+            animation: `about-float ${14 + i * 3}s linear infinite`, animationDelay: `${i * 1.2}s`,
+          }}>{txt}</span>
+        ))}
         <div className="container-custom" style={{ maxWidth: 1100, position: 'relative', textAlign: 'center' }}>
-          <h1 style={{ fontFamily: RS, fontWeight: 700, fontSize: 'clamp(1.8rem,5vw,2.8rem)', color: '#111827', margin: '0 0 6px', letterSpacing: '-0.02em' }}>Faculty &amp; Staff</h1>
-          <p style={{ fontFamily: RS, fontWeight: 400, fontSize: '0.95rem', color: '#4b5563', margin: 0 }}>Department of Computer Science and Engineering, GSTU</p>
+          <p style={{ fontFamily: 'var(--font-roboto-slab), Georgia, serif', fontWeight: 400, fontSize: '0.75rem', color: 'rgba(134,239,172,0.8)', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: 8 }}>
+            GSTU · Department of CSE
+          </p>
+          <h1 style={{ fontFamily: 'var(--font-roboto-slab), Georgia, serif', fontWeight: 700, fontSize: 'clamp(1.8rem,5vw,2.8rem)', color: '#ffffff', margin: '0 0 8px', letterSpacing: '-0.01em' }}>
+            Faculty &amp; Staff
+          </h1>
+          <p style={{ fontFamily: 'var(--font-roboto-slab), Georgia, serif', fontWeight: 400, fontSize: '0.9rem', color: 'rgba(203,213,225,0.9)', margin: 0 }}>
+            Department of Computer Science and Engineering, GSTU
+          </p>
         </div>
       </div>
 

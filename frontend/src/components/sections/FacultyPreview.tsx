@@ -65,8 +65,7 @@ export default async function FacultyPreview() {
     <section className="section-py bg-white">
       <div className="container-custom">
         <div className="flex items-center gap-4 mb-8">
-          <h2 className="text-2xl font-bold uppercase tracking-wide whitespace-nowrap"
-            style={{ color: '#006400', fontFamily: 'var(--font-inter)' }}>
+          <h2 className="section-heading">
             Faculty Members
           </h2>
           <div className="flex-1 h-[2px]" style={{ background: '#006400' }} aria-hidden="true"/>

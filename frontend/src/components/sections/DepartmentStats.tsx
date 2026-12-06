@@ -23,7 +23,7 @@ function parseValue(v: string): [number, string] {
 }
 
 /** Animated counter hook */
-function useCounter(target: number, duration = 1500, active: boolean): number {
+function useCounter(target: number, duration = 1400, active: boolean): number {
   const [count, setCount] = useState(0);
   useEffect(() => {
     if (!active) return;
@@ -41,21 +41,23 @@ function useCounter(target: number, duration = 1500, active: boolean): number {
 
 function StatCard({ s, active }: { s: Stat; active: boolean }) {
   const [num, suffix] = parseValue(s.value);
-  const count = useCounter(num, 1600, active);
+  const count = useCounter(num, 1400, active);
 
   return (
-    <div className="flex flex-col items-center py-8 px-4 text-center hover:bg-white/5 transition-colors cursor-default group">
-      <span className="text-3xl mb-3 group-hover:scale-110 transition-transform" aria-hidden="true">{s.icon}</span>
-      <span className="text-4xl font-black leading-none tabular-nums" style={{ color:'#fbbf24' }}>
-        {active ? `${count}${suffix}` : s.value}
-      </span>
-      <span className="text-sm mt-2 font-medium" style={{ color:'rgba(187,247,208,0.85)' }}>{s.label}</span>
+    <div className="stat-card">
+      <div className="stat-icon" aria-hidden="true">{s.icon}</div>
+      <div className="stat-text">
+        <span className="stat-value" style={{ fontFamily: 'var(--font-roboto-slab)' }}>
+          {active ? `${count}${suffix}` : s.value}
+        </span>
+        <span className="stat-label">{s.label}</span>
+      </div>
     </div>
   );
 }
 
 export default function DepartmentStats() {
-  const [stats,  setStats]  = useState<Stat[]>(FALLBACK);
+  const [stats, setStats] = useState<Stat[]>(FALLBACK);
   const [active, setActive] = useState(false);
   const ref = useRef<HTMLElement>(null);
 
@@ -82,30 +84,20 @@ export default function DepartmentStats() {
   const visible = stats.filter(s => s.isVisible);
 
   return (
-    <section ref={ref} aria-label="Department Statistics"
-      style={{ background:'linear-gradient(135deg,#0b3d1f 0%,#0e4d2a 50%,#0b3d1f 100%)' }}>
-
-      <div className="container-custom pt-10 pb-2">
-        <div className="flex items-center gap-4">
-          <h2 className="text-2xl font-bold uppercase tracking-wide whitespace-nowrap text-white"
-            style={{ fontFamily:'var(--font-oswald)' }}>
+    <section ref={ref} className="stats-section" aria-label="Department Statistics">
+      <div className="container-custom">
+        <div className="flex items-center gap-4 mb-5">
+          <h2 className="text-xl sm:text-2xl font-bold uppercase tracking-wide whitespace-nowrap text-white"
+            style={{ fontFamily: 'var(--font-oswald)' }}>
             Department Statistics
           </h2>
-          <div className="flex-1 h-[2px]" style={{ background:'rgba(255,255,255,0.25)' }} aria-hidden="true"/>
+          <div className="flex-1 h-[2px]" style={{ background: 'rgba(255,255,255,0.25)' }} aria-hidden="true" />
+        </div>
+
+        <div className={`stats-grid stats-count-${Math.min(visible.length, 6)}`}>
+          {visible.map(s => <StatCard key={s.id} s={s} active={active} />)}
         </div>
       </div>
-
-      <div className="container-custom py-8">
-        <div className={`grid gap-0 divide-x divide-y divide-white/10 ${
-          visible.length <= 4 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-6'
-        }`}>
-          {visible.map(s => <StatCard key={s.id} s={s} active={active}/>)}
-        </div>
-      </div>
-
-      <div className="h-[3px] w-full"
-        style={{ background:'linear-gradient(90deg,transparent,#fbbf24 30%,#86efac 70%,transparent)' }}
-        aria-hidden="true"/>
     </section>
   );
 }

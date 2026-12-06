@@ -83,14 +83,15 @@ function FeaturedEventCard({ ev }: { ev: Event }) {
       {/* Cover image */}
       <div
         className="relative overflow-hidden"
-        style={{ height: '220px', background: meta.gradient, clipPath: 'polygon(0 0, 100% 0, 100% 92%, 94% 100%, 0 100%)' }}
+        style={{ aspectRatio: '16 / 10', minHeight: '170px', background: meta.gradient, clipPath: 'polygon(0 0, 100% 0, 100% 92%, 94% 100%, 0 100%)' }}
       >
         {ev.coverImage ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={ev.coverImage}
             alt={ev.title}
-            className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+            className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            style={{ objectPosition: 'top center' }}
             loading="lazy"
           />
         ) : (
@@ -208,7 +209,7 @@ function CompactEventCard({ ev }: { ev: Event }) {
       {/* Image strip */}
       <div
         className="relative overflow-hidden"
-        style={{ height: '120px', background: meta.gradient, clipPath: 'polygon(0 0, 100% 0, 100% 85%, 92% 100%, 0 100%)' }}
+        style={{ aspectRatio: '16 / 7', minHeight: '110px', background: meta.gradient, clipPath: 'polygon(0 0, 100% 0, 100% 85%, 92% 100%, 0 100%)' }}
       >
         {ev.coverImage ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -216,6 +217,7 @@ function CompactEventCard({ ev }: { ev: Event }) {
             src={ev.coverImage}
             alt={ev.title}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            style={{ objectPosition: 'top center' }}
             loading="lazy"
           />
         ) : (
@@ -311,11 +313,7 @@ export default async function UpcomingEventsSection() {
       <section className="py-10 bg-slate-50" aria-labelledby="events-heading">
         <div className="container-custom">
           <div className="flex items-center gap-4 mb-8">
-            <h2
-              id="events-heading"
-              className="text-2xl font-bold uppercase tracking-wide whitespace-nowrap"
-              style={{ color: '#1a7a3c', fontFamily: 'var(--font-oswald)' }}
-            >
+            <h2 id="events-heading" className="section-heading">
               Upcoming Events
             </h2>
             <div className="flex-1 h-[2px]" style={{ background: '#1a7a3c' }} aria-hidden="true" />
@@ -335,8 +333,7 @@ export default async function UpcomingEventsSection() {
         <div className="flex items-center gap-4 mb-8">
           <h2
             id="events-heading"
-            className="text-2xl font-bold uppercase tracking-wide whitespace-nowrap"
-            style={{ color: '#1a7a3c', fontFamily: 'var(--font-oswald)' }}
+            className="section-heading"
           >
             Upcoming Events
           </h2>

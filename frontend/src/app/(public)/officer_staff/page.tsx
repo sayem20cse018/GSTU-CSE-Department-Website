@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import FacultyLoadError from '@/components/faculty/FacultyLoadError';
+import FacultyHeroBanner from '@/components/faculty/FacultyHeroBanner';
 import { fetchFacultyList } from '@/lib/faculty/data';
 import { isValidFacultyRecord, sortBySeniority, profileHref, type FacultyMember } from '@/lib/faculty/shared';
 
@@ -65,6 +66,7 @@ export default async function OfficerStaffPage() {
 
   return (
     <main style={{ background: '#f8f9fa', minHeight: '100vh', paddingBottom: '3rem' }}>
+      <FacultyHeroBanner title="Officers & Staff" subtitle="Administrative officers and support staff of the department" />
       <div className="container-custom" style={{ maxWidth: 1100, paddingTop: '1.5rem' }}>
         {officers.length === 0 && staff.length === 0 ? (
           <p style={{ textAlign: 'center', color: '#94a3b8', padding: '6rem 0' }}>No staff or officer records found.</p>

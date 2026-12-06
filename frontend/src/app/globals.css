@@ -615,3 +615,151 @@ img[width][height] { aspect-ratio: attr(width) / attr(height); }
   .hero-title { font-size: clamp(1.5rem, 6vw, 2.5rem) !important; }
 }
 
+/* ══════════════════════════════════════════════════════════════════════
+   SECTION HEADING — shared green style (Clubs / Faculty / Events)
+   ══════════════════════════════════════════════════════════════════════ */
+.section-heading {
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #1a7a3c;
+  white-space: nowrap;
+  font-family: var(--font-oswald), var(--font-inter), sans-serif;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   DEPARTMENT STATISTICS — compact horizontal redesign
+   ══════════════════════════════════════════════════════════════════════ */
+.stats-section {
+  background: linear-gradient(120deg, #072717 0%, #0b3d1f 45%, #07291a 100%);
+  padding: 2.25rem 0 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.stats-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle at 20% 30%, rgba(134, 239, 172, 0.07) 0%, transparent 45%),
+                    radial-gradient(circle at 80% 70%, rgba(251, 191, 36, 0.05) 0%, transparent 45%);
+  pointer-events: none;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  position: relative;
+}
+@media (min-width: 640px) { .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) {
+  .stats-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+  .stats-count-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .stats-count-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .stats-count-4, .stats-count-3 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stats-count-1, .stats-count-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(4px);
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  cursor: default;
+}
+.stat-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(134, 239, 172, 0.35);
+}
+.stat-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+.stat-text { display: flex; flex-direction: column; min-width: 0; }
+.stat-value {
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  color: #fbbf24;
+  font-variant-numeric: tabular-nums;
+}
+.stat-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgba(187, 247, 208, 0.8);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+@media (max-width: 400px) {
+  .stat-value { font-size: 1.15rem; }
+  .stat-icon { font-size: 1.25rem; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   HEADER — "Computer Science & Engineering" live animated theme
+   ══════════════════════════════════════════════════════════════════════ */
+.dept-live-name {
+  background: linear-gradient(90deg, #14532d 0%, #166534 20%, #b45309 50%, #166534 80%, #14532d 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: dept-shimmer 3.5s linear infinite;
+}
+@keyframes dept-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dept-live-name { animation: none; background: none; -webkit-text-fill-color: currentColor; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   MOBILE RESPONSIVE — global fixes
+   ══════════════════════════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  .container-custom { padding-left: 1rem; padding-right: 1rem; }
+  .section-py { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+
+  /* Section headings shrink, allow wrap on tiny screens */
+  section h2 { font-size: 1.25rem; }
+  section .flex.items-center.gap-4.mb-8, section .flex.items-center.gap-4.mb-10 { flex-wrap: wrap; }
+
+  /* Faculty BRACU grid tighter */
+  .faculty-bracu-grid { gap: 0.5rem; }
+  .fl-circ { padding: 0.75rem 0.5rem; }
+  .fl-circ-img { width: 100px; height: 100px; }
+  .fl-circ-name { font-size: 0.8rem; }
+  .fl-circ-desig { font-size: 0.68rem; }
+  .fl-circ-email { font-size: 0.62rem; }
+
+  /* Featured cards readable */
+  .fl-feat { min-height: auto; }
+  .fl-feat h3 { font-size: 1.05rem; }
+  .fl-feat p { font-size: 0.75rem; }
+
+  /* Stats stack nicely */
+  .stats-grid { gap: 0.6rem; }
+
+  /* Footer */
+  footer .grid { gap: 1.75rem; }
+
+  /* Hero buttons */
+  .hero-cta-row { flex-direction: column; gap: 0.6rem; }
+  .hero-cta-row > * { width: 100%; justify-content: center; }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  .fl-circ-img { width: 120px; height: 120px; }
+}
+
+

@@ -45,9 +45,7 @@ export default function ClubsSection() {
 
         {/* Section header */}
         <div className="flex items-center gap-4 mb-10">
-          <h2 id="clubs-heading"
-            className="text-2xl font-bold uppercase tracking-wide whitespace-nowrap"
-            style={{ color: '#1a7a3c', fontFamily: 'var(--font-oswald)' }}>
+          <h2 id="clubs-heading" className="section-heading">
             Department Clubs
           </h2>
           <div className="flex-1 h-[2px]" style={{ background: '#1a7a3c' }} aria-hidden="true" />
@@ -62,17 +60,22 @@ export default function ClubsSection() {
                 className="group bg-white border border-slate-200 rounded-2xl overflow-hidden
                            hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
 
-                {/* Cover */}
-                <div className={`h-36 relative bg-gradient-to-br overflow-hidden ${meta.gradient}`}>
+                {/* Cover — any uploaded image/aspect fills nicely via object-cover */}
+                <div className={`relative bg-gradient-to-br overflow-hidden ${meta.gradient}`}
+                  style={{ aspectRatio: '16 / 9', minHeight: '150px' }}>
                   {club.coverImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={club.coverImage} alt={club.name}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"/>
+                      className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"/>
                   ) : (
-                    <div className="flex items-center justify-center h-full">
+                    <div className="absolute inset-0 flex items-center justify-center">
                       <span className="text-6xl opacity-25" aria-hidden="true">{meta.icon}</span>
                     </div>
                   )}
+                  {/* Soft overlay so any image blends with card */}
+                  <div className="absolute inset-0"
+                    style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.35), transparent 55%)' }}
+                    aria-hidden="true"/>
 
                   {/* Logo bubble */}
                   <div className="absolute -bottom-6 left-5">

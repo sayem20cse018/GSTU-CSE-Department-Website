@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import FacultyLoadError from '@/components/faculty/FacultyLoadError';
+import FacultyHeroBanner from '@/components/faculty/FacultyHeroBanner';
 import { fetchFacultyList } from '@/lib/faculty/data';
 import { isValidFacultyRecord, sortBySeniority, groupByDesignation, profileHref, type FacultyMember } from '@/lib/faculty/shared';
 
@@ -59,6 +60,7 @@ export default async function FacultyOnLeavePage() {
 
   return (
     <main style={{ background: '#f8f9fa', minHeight: '100vh', paddingBottom: '3rem' }}>
+      <FacultyHeroBanner title="Faculty on Leave" subtitle="Faculty members currently on study or other leave" />
       <div className="container-custom" style={{ maxWidth: 1100, paddingTop: '1.5rem' }}>
         {members.length === 0 ? (
           <p style={{ textAlign: 'center', color: '#94a3b8', padding: '6rem 0' }}>
