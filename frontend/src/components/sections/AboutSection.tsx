@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { SITE } from '@/constants';
 import { fetchSettings } from '@/lib/api/settings';
 import AboutTabs from './AboutTabs';
+import AboutIllustration from './AboutIllustration';
 
 /* ── Tab definitions ── */
 const TABS = [
@@ -38,162 +39,6 @@ const DEFAULT_INTRO   = `The Department of Computer Science and Engineering at $
 const DEFAULT_VISION  = `To be a leading center of excellence in Computer Science and Engineering education and research in Bangladesh, recognized for producing graduates who make significant contributions to technology, society, and the global knowledge economy.\n\nWe aspire to foster an inclusive, innovative, and intellectually vibrant environment where students, faculty, and researchers collaborate to solve real-world problems and advance the frontiers of computing.`;
 const DEFAULT_MISSION = `Our mission is to provide rigorous, high-quality education in computer science and engineering that prepares students for lifelong learning and professional success. We are committed to:\n\n• Delivering a curriculum that balances theory with practice and stays current with industry needs\n• Conducting impactful research that contributes to national development and global knowledge\n• Fostering ethical, collaborative, and innovative thinking in every graduate\n• Creating an inclusive environment that welcomes students from all backgrounds`;
 
-/** Right-side isometric CPU / circuit-board illustration with green shadow glow */
-function RightIllustration() {
-  return (
-    <div style={{ position: 'relative', width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      {/* Large ambient green glow — the "shadow" */}
-      <div style={{
-        position: 'absolute',
-        width: '85%', height: '70%',
-        background: 'radial-gradient(ellipse at 50% 60%, rgba(34,197,94,0.30) 0%, rgba(22,163,74,0.14) 40%, transparent 72%)',
-        filter: 'blur(28px)',
-        borderRadius: '50%',
-        bottom: '5%', left: '8%',
-        pointerEvents: 'none',
-      }} aria-hidden="true"/>
-      {/* Secondary cyan glow top-right */}
-      <div style={{
-        position: 'absolute',
-        width: '50%', height: '45%',
-        background: 'radial-gradient(ellipse at 60% 40%, rgba(56,189,248,0.18) 0%, transparent 70%)',
-        filter: 'blur(22px)',
-        top: '5%', right: '5%',
-        pointerEvents: 'none',
-      }} aria-hidden="true"/>
-
-      {/* SVG illustration */}
-      <svg viewBox="0 0 460 400" fill="none" xmlns="http://www.w3.org/2000/svg"
-        style={{ width: '100%', maxWidth: 440, height: 'auto', position: 'relative', zIndex: 1 }}
-        aria-hidden="true">
-
-        {/* ── Grid dots background ── */}
-        <defs>
-          <pattern id="about-dots" width="24" height="24" patternUnits="userSpaceOnUse">
-            <circle cx="2" cy="2" r="1.2" fill="#22c55e" opacity="0.18"/>
-          </pattern>
-          <radialGradient id="about-glow-g" cx="50%" cy="58%" r="52%">
-            <stop offset="0%"   stopColor="#22c55e" stopOpacity="0.22"/>
-            <stop offset="100%" stopColor="#22c55e" stopOpacity="0"/>
-          </radialGradient>
-        </defs>
-        <rect width="460" height="400" fill="url(#about-dots)" opacity="0.6"/>
-        <ellipse cx="230" cy="230" rx="195" ry="160" fill="url(#about-glow-g)"/>
-
-        {/* ── PCB base board — isometric hexagon ── */}
-        <path d="M115 170 L230 100 L345 170 L345 300 L230 370 L115 300 Z"
-          fill="#0d1f38" stroke="#1e4a8a" strokeWidth="1.2"/>
-        {/* left face */}
-        <path d="M115 170 L115 300 L230 370 L230 240 Z"
-          fill="#091628" stroke="#1e4a8a" strokeWidth="0.8"/>
-        {/* right face */}
-        <path d="M345 170 L345 300 L230 370 L230 240 Z"
-          fill="#0b1c30" stroke="#1e4a8a" strokeWidth="0.8"/>
-
-        {/* ── Circuit traces on PCB top ── */}
-        {[135,150,165,178].map((y,i) => (
-          <line key={`ht${i}`} x1={155+i*9} y1={y} x2={305-i*9} y2={y}
-            stroke="#22c55e" strokeWidth="0.9" opacity="0.3" strokeDasharray="4,3"/>
-        ))}
-        {[158,183,208,233,258,283,308].map((x,i) => (
-          <line key={`vt${i}`} x1={x} y1={130} x2={x} y2={280}
-            stroke="#38bdf8" strokeWidth="0.6" opacity="0.18" strokeDasharray="3,4"/>
-        ))}
-        {[[158,150],[208,165],[258,150],[308,165],[330,185],[183,178],[283,178]].map(([x,y],i) => (
-          <circle key={`nd${i}`} cx={x} cy={y} r="2.5" fill="#22c55e" opacity="0.55"/>
-        ))}
-
-        {/* ── Main CPU chip ── */}
-        <path d="M178 188 L230 158 L282 188 L282 248 L230 278 L178 248 Z"
-          fill="#0e3460" stroke="#2563eb" strokeWidth="1.5"/>
-        <path d="M178 188 L178 248 L230 278 L230 218 Z"
-          fill="#0a2550" stroke="#1d4ed8" strokeWidth="0.8"/>
-        <path d="M282 188 L282 248 L230 278 L230 218 Z"
-          fill="#0c2d5a" stroke="#1d4ed8" strokeWidth="0.8"/>
-        {/* chip label */}
-        <text x="230" y="216" textAnchor="middle" dominantBaseline="middle"
-          fontSize="13" fontWeight="800" fill="#38bdf8"
-          style={{ fontFamily: 'monospace', letterSpacing: '1px' }}>CSE</text>
-        <text x="230" y="232" textAnchor="middle" dominantBaseline="middle"
-          fontSize="8" fontWeight="600" fill="#7dd3fc" opacity="0.85"
-          style={{ fontFamily: 'monospace' }}>GSTU</text>
-
-        {/* ── Chip pins left ── */}
-        {[0,1,2,3,4].map(i => (
-          <g key={`pl${i}`}>
-            <line x1={178} y1={196+i*10} x2={158} y2={196+i*10} stroke="#22c55e" strokeWidth="1.5"/>
-            <rect x={151} y={193+i*10} width="6" height="4" fill="#22c55e" opacity="0.7"/>
-          </g>
-        ))}
-        {/* ── Chip pins right ── */}
-        {[0,1,2,3,4].map(i => (
-          <g key={`pr${i}`}>
-            <line x1={282} y1={196+i*10} x2={302} y2={196+i*10} stroke="#22c55e" strokeWidth="1.5"/>
-            <rect x={303} y={193+i*10} width="6" height="4" fill="#22c55e" opacity="0.7"/>
-          </g>
-        ))}
-        {/* ── Chip pins top ── */}
-        {[0,1,2,3,4].map(i => (
-          <g key={`pt${i}`}>
-            <line x1={195+i*18} y1={172} x2={195+i*18} y2={158} stroke="#38bdf8" strokeWidth="1.5"/>
-            <rect x={192+i*18} y={151} width="5" height="6" fill="#38bdf8" opacity="0.7"/>
-          </g>
-        ))}
-
-        {/* ── RAM chip top-right ── */}
-        <rect x="306" y="155" width="32" height="24" rx="3"
-          fill="#0e3460" stroke="#22c55e" strokeWidth="1"/>
-        <text x="322" y="169" textAnchor="middle" dominantBaseline="middle"
-          fontSize="7" fill="#4ade80" style={{ fontFamily: 'monospace' }}>RAM</text>
-        {[0,1,2].map(i => (
-          <line key={`rp${i}`} x1={306} y1={161+i*6} x2={300} y2={161+i*6}
-            stroke="#22c55e" strokeWidth="1" opacity="0.65"/>
-        ))}
-
-        {/* ── Capacitors top-left ── */}
-        <rect x="122" y="152" width="24" height="15" rx="2" fill="#1e3a8a" stroke="#3b82f6" strokeWidth="0.8"/>
-        <rect x="122" y="152" width="11" height="15" fill="#2563eb" opacity="0.4"/>
-        <rect x="122" y="174" width="24" height="15" rx="2" fill="#1e3a8a" stroke="#3b82f6" strokeWidth="0.8"/>
-        <rect x="122" y="174" width="11" height="15" fill="#2563eb" opacity="0.4"/>
-
-        {/* ── Capacitors bottom-right ── */}
-        <ellipse cx="318" cy="258" rx="11" ry="11" fill="#0a2550" stroke="#2563eb" strokeWidth="1"/>
-        <ellipse cx="318" cy="258" rx="5.5" ry="5.5" fill="#1d4ed8" opacity="0.5"/>
-        <ellipse cx="300" cy="272" rx="9" ry="9" fill="#0a2550" stroke="#22c55e" strokeWidth="1"/>
-        <ellipse cx="300" cy="272" rx="4.5" ry="4.5" fill="#16a34a" opacity="0.5"/>
-
-        {/* ── Pulsing ring nodes ── */}
-        {([[230,218],[178,218],[282,218],[230,158]] as [number,number][]).map(([cx,cy],i) => (
-          <circle key={`gd${i}`} cx={cx} cy={cy} r="5"
-            fill="none" stroke="#22c55e" strokeWidth="1.5" opacity="0.45"
-            style={{ animation: `about-pulse ${2.5+i*0.5}s ease-in-out infinite`, animationDelay: `${i*0.4}s` }}/>
-        ))}
-
-        {/* ── Extending circuit lines ── */}
-        <path d="M115 230 H58 V190 H32" stroke="#22c55e" strokeWidth="1" opacity="0.4" strokeDasharray="5,3"/>
-        <circle cx="32" cy="190" r="3" fill="#22c55e" opacity="0.5"/>
-        <path d="M345 210 H410 V170 H440" stroke="#38bdf8" strokeWidth="1" opacity="0.35" strokeDasharray="5,3"/>
-        <circle cx="440" cy="170" r="3" fill="#38bdf8" opacity="0.5"/>
-        <path d="M195 100 V62 H168 V38" stroke="#22c55e" strokeWidth="1" opacity="0.3" strokeDasharray="4,4"/>
-        <path d="M268 100 V50 H296 V26" stroke="#38bdf8" strokeWidth="1" opacity="0.3" strokeDasharray="4,4"/>
-
-        {/* ── Bottom green glow strip ── */}
-        <ellipse cx="230" cy="358" rx="145" ry="20" fill="#16a34a" opacity="0.22"
-          style={{ filter: 'blur(10px)' }}/>
-
-        {/* ── Floating code tags ── */}
-        <text x="62" y="130" fontSize="11" fill="#4ade80" opacity="0.55"
-          style={{ fontFamily: 'monospace' }}>&lt;/&gt;</text>
-        <text x="370" y="310" fontSize="11" fill="#38bdf8" opacity="0.5"
-          style={{ fontFamily: 'monospace' }}>{ }</text>
-        <text x="150" y="345" fontSize="10" fill="#4ade80" opacity="0.45"
-          style={{ fontFamily: 'monospace' }}>01</text>
-        <text x="310" y="110" fontSize="10" fill="#38bdf8" opacity="0.45"
-          style={{ fontFamily: 'monospace' }}>10</text>
-      </svg>
-    </div>
-  );
-}
 
 export default async function AboutSection() {
   const settings = await fetchSettings().catch(() => null);
@@ -290,9 +135,9 @@ export default async function AboutSection() {
             </div>
           </div>
 
-          {/* ── RIGHT: circuit board illustration + green shadow ── */}
+          {/* ── RIGHT: live animated illustration ── */}
           <div className="about-right-illus">
-            <RightIllustration/>
+            <AboutIllustration/>
           </div>
 
         </div>
