@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { formatDate } from '@/lib/utils/format';
 import { cn } from '@/lib/utils/cn';
+import SectionHero from '@/components/academics/SectionHero';
 
 export const metadata: Metadata = { title: 'Events — GSTU CSE' };
 export const dynamic = 'force-dynamic';

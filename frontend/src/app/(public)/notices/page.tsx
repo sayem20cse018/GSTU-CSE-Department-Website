@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import SectionHero from '@/components/academics/SectionHero';
 import NoticesClient from './NoticesClient';
 
 export const metadata: Metadata = { title: 'All Notices — GSTU CSE' };
@@ -18,12 +19,21 @@ async function fetchAllNotices() {
 export default async function NoticesPage() {
   const notices = await fetchAllNotices();
   return (
-    <Suspense fallback={
+    <>
+      <SectionHero
+        tag="GSTU u00B7 Department of CSE"
+        title="Notice Board"
+        description="Official notices, circulars and announcements from the Department of CSE, GSTU."
+        icon="📋"
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Notices' }]}
+      />
+      <Suspense fallback={
       <div className="min-h-screen flex items-center justify-center">
         <div className="w-8 h-8 border-4 border-[#00bcd4] border-t-transparent rounded-full animate-spin"/>
       </div>
     }>
       <NoticesClient initialNotices={notices} />
     </Suspense>
+    </>
   );
 }

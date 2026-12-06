@@ -789,3 +789,22 @@ img[width][height] { aspect-ratio: attr(width) / attr(height); }
 }
 
 
+
+/* ══════════════════════════════════════════════════════════════════════
+   PAGE HERO BANNER — shared dark navy CSE banner for all section pages
+   ══════════════════════════════════════════════════════════════════════ */
+.page-hero-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #060f1e 0%, #0a1628 35%, #0d2240 65%, #061810 100%);
+  padding: 4.5rem 0 3.5rem;
+}
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+@media (max-width: 640px) {
+  .page-hero-banner { padding: 3rem 0 2.5rem; }
+}
