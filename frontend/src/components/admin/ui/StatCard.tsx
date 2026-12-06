@@ -1,5 +1,3 @@
-import { cn } from '@/lib/utils/cn';
-
 interface StatCardProps {
   label: string;
   value: string | number;
@@ -9,11 +7,11 @@ interface StatCardProps {
 }
 
 const colorMap = {
-  blue:    { bg: 'bg-blue-600/10',    icon: 'text-blue-400',    border: 'border-blue-600/20' },
-  emerald: { bg: 'bg-emerald-600/10', icon: 'text-emerald-400', border: 'border-emerald-600/20' },
-  violet:  { bg: 'bg-violet-600/10',  icon: 'text-violet-400',  border: 'border-violet-600/20' },
-  amber:   { bg: 'bg-amber-600/10',   icon: 'text-amber-400',   border: 'border-amber-600/20' },
-  rose:    { bg: 'bg-rose-600/10',    icon: 'text-rose-400',    border: 'border-rose-600/20' },
+  blue:    { bg: '#eff6ff', iconBg: '#3b82f6', text: '#1d4ed8', border: '#bfdbfe' },
+  emerald: { bg: '#f0fdf4', iconBg: '#10b981', text: '#065f46', border: '#a7f3d0' },
+  violet:  { bg: '#f5f3ff', iconBg: '#8b5cf6', text: '#5b21b6', border: '#ddd6fe' },
+  amber:   { bg: '#fffbeb', iconBg: '#f59e0b', text: '#92400e', border: '#fde68a' },
+  rose:    { bg: '#fff1f2', iconBg: '#f43f5e', text: '#be123c', border: '#fecdd3' },
 };
 
 export default function StatCard({
@@ -26,20 +24,32 @@ export default function StatCard({
   const c = colorMap[color];
 
   return (
-    <div className="bg-white border border-slate-200 rounded-xl p-5 flex items-start gap-4 hover:shadow-sm transition">
-      {/* Icon */}
-      <div className={cn('p-2.5 rounded-lg border', c.bg, c.border)}>
-        <span className={cn('block w-5 h-5', c.icon)}>{icon}</span>
+    <div
+      className="flex items-start gap-4 p-5 rounded-2xl border transition-shadow hover:shadow-md"
+      style={{ background: '#ffffff', borderColor: '#f1f5f9', boxShadow: '0 1px 3px rgba(0,0,0,0.06)' }}
+    >
+      {/* Icon circle */}
+      <div
+        className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+        style={{ background: c.iconBg }}
+      >
+        <span className="block w-5 h-5 text-white">{icon}</span>
       </div>
 
       {/* Data */}
       <div className="flex-1 min-w-0">
-        <p className="text-slate-500 text-xs font-medium uppercase tracking-wider">{label}</p>
-        <p className="text-2xl font-bold text-slate-900 mt-0.5">{value}</p>
+        <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
+        <p className="text-2xl font-bold text-slate-900 mt-0.5 tabular-nums">{value}</p>
         {trend && (
-          <p className={cn('text-xs mt-1 font-medium', trend.positive ? 'text-emerald-400' : 'text-rose-400')}>
+          <span
+            className="inline-flex items-center gap-1 text-xs font-semibold mt-1.5 px-2 py-0.5 rounded-full"
+            style={trend.positive
+              ? { background: '#f0fdf4', color: '#16a34a' }
+              : { background: '#fff1f2', color: '#e11d48' }
+            }
+          >
             {trend.positive ? '↑' : '↓'} {trend.value}
-          </p>
+          </span>
         )}
       </div>
     </div>
