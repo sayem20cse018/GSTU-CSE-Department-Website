@@ -7,7 +7,7 @@ import { AdminPageProvider } from '@/context/AdminPageContext';
 import { ToastProvider }     from '@/components/admin/ui/Toast';
 
 /** Fetch admin accent color from settings (cached in module scope) */
-let _cachedAccent = '#6366f1';
+let _cachedAccent = '#16a34a';
 async function fetchAccent() {
   try {
     const r = await fetch('/api/public/settings', { cache: 'no-store' });
@@ -27,14 +27,18 @@ function ShellInner({ children }: { children: React.ReactNode }) {
 
   return (
     <div
-      className="flex h-screen overflow-hidden bg-slate-50 transition-colors duration-300"
-      style={{ '--admin-accent': accent } as React.CSSProperties}
+      className="flex h-screen overflow-hidden transition-colors duration-300"
+      style={{
+        background: 'var(--admin-bg, #f1f5f9)',
+        '--admin-accent': accent,
+      } as React.CSSProperties}
     >
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} accent={accent} />
       <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
         <Topbar onMenuClick={() => setSidebarOpen(true)} />
         <main
-          className="flex-1 overflow-y-auto bg-slate-50 transition-colors duration-300"
+          className="flex-1 overflow-y-auto transition-colors duration-300"
+          style={{ background: 'var(--admin-content-bg, #f1f5f9)' }}
         >
           {children}
         </main>

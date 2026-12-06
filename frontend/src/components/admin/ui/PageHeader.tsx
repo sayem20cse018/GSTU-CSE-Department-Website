@@ -14,7 +14,7 @@ export default function PageHeader({ title, description, action, className }: Pa
         <div className="flex items-center gap-2.5">
           <div
             className="w-1 h-6 rounded-full shrink-0"
-            style={{ background: 'linear-gradient(180deg, #6366f1, #4f46e5)' }}
+            style={{ background: 'linear-gradient(180deg,#6366f1,#4f46e5)' }}
             aria-hidden="true"
           />
           <h2 className="text-xl font-bold text-slate-900">{title}</h2>
