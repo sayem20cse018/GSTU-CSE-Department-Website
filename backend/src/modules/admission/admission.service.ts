@@ -42,6 +42,76 @@ export class VerifyPaymentDto {
   adminId: string;
 }
 
+// ─── Content System DTOs ──────────────────────────────────────────────────────
+export class CreateUGContentDto {
+  sectionKey: string;
+  title: string;
+  content: string;
+  sortOrder?: number;
+  isPublished?: boolean;
+}
+
+export class CreateGradProgramDto {
+  programName: string;
+  degreeType: string;
+  session?: string;
+  overview?: string;
+  qualifications?: string;
+  cgpaRequired?: string;
+  prerequisites?: string;
+  testInfo?: string;
+  procedure?: string;
+  documents?: string;
+  instructions?: string;
+  sortOrder?: number;
+  isPublished?: boolean;
+}
+
+export class CreateAdmissionNoticeDto {
+  title: string;
+  category?: string;
+  session?: string;
+  description?: string;
+  content?: string;
+  externalUrl?: string;
+  publishedAt?: string;
+  effectiveAt?: string;
+  expiresAt?: string;
+  isPinned?: boolean;
+  isPublished?: boolean;
+}
+
+export class CreateRequirementDto {
+  level: string;
+  heading: string;
+  content: string;
+  sortOrder?: number;
+  isPublished?: boolean;
+}
+
+export class CreateFeeDto {
+  programName: string;
+  degreeType: string;
+  session?: string;
+  admissionFee?: string;
+  tuitionPerCredit?: string;
+  semesterFee?: string;
+  registrationFee?: string;
+  examFee?: string;
+  labFee?: string;
+  otherFees?: string;
+  totalEstimate?: string;
+  scholarshipInfo?: string;
+  waiverInfo?: string;
+  paymentInstructions?: string;
+  paymentMethods?: string;
+  feePolicy?: string;
+  notes?: string;
+  effectiveDate?: string;
+  sortOrder?: number;
+  isPublished?: boolean;
+}
+
 // ─── Service ──────────────────────────────────────────────────────────────────
 @Injectable()
 export class AdmissionService {
@@ -308,5 +378,115 @@ export class AdmissionService {
         this.prisma.admissionApplication.count({ where: { ...where, status: "rejected" } }),
       ]);
     return { total, submitted, underReview, paymentPending, paymentVerified, approved, rejected };
+  }
+
+  // ══════════════════════════════════════════════════════════════════
+  // CONTENT MANAGEMENT — Admission Content System
+  // ══════════════════════════════════════════════════════════════════
+
+  // ── UG Content ────────────────────────────────────────────────────
+  async getUGContent(adminView = false) {
+    const where = adminView ? {} : { isPublished: true };
+    return this.prisma.admissionUGContent.findMany({
+      where, orderBy: { sortOrder: "asc" },
+      include: { attachments: { orderBy: { sortOrder: "asc" } } },
+    });
+  }
+  async createUGContent(dto: CreateUGContentDto) {
+    return this.prisma.admissionUGContent.create({ data: dto });
+  }
+  async updateUGContent(id: string, dto: Partial<CreateUGContentDto>) {
+    return this.prisma.admissionUGContent.update({ where: { id }, data: dto });
+  }
+  async deleteUGContent(id: string) {
+    return this.prisma.admissionUGContent.delete({ where: { id } });
+  }
+
+  // ── Graduate Programs ─────────────────────────────────────────────
+  async getGradPrograms(adminView = false) {
+    const where = adminView ? {} : { isPublished: true };
+    return this.prisma.admissionGradProgram.findMany({
+      where, orderBy: { sortOrder: "asc" },
+      include: { attachments: { orderBy: { sortOrder: "asc" } } },
+    });
+  }
+  async createGradProgram(dto: CreateGradProgramDto) {
+    return this.prisma.admissionGradProgram.create({ data: dto });
+  }
+  async updateGradProgram(id: string, dto: Partial<CreateGradProgramDto>) {
+    return this.prisma.admissionGradProgram.update({ where: { id }, data: dto });
+  }
+  async deleteGradProgram(id: string) {
+    return this.prisma.admissionGradProgram.delete({ where: { id } });
+  }
+
+  // ── Admission Notices ─────────────────────────────────────────────
+  async getNotices(opts: { category?: string; session?: string }, adminView = false) {
+    const where: Record<string, unknown> = adminView ? {} : { isPublished: true };
+    if (opts.category) where.category = opts.category;
+    if (opts.session) where.session = opts.session;
+    return this.prisma.admissionNotice.findMany({
+      where, orderBy: [{ isPinned: "desc" }, { publishedAt: "desc" }],
+      include: { attachments: true },
+    });
+  }
+  async createNotice(dto: CreateAdmissionNoticeDto) {
+    const data: Record<string, unknown> = { ...dto };
+    if (dto.publishedAt) data.publishedAt = new Date(dto.publishedAt);
+    if (dto.effectiveAt) data.effectiveAt = new Date(dto.effectiveAt);
+    if (dto.expiresAt)   data.expiresAt   = new Date(dto.expiresAt);
+    return this.prisma.admissionNotice.create({ data: data as Parameters<typeof this.prisma.admissionNotice.create>[0]["data"] });
+  }
+  async updateNotice(id: string, dto: Partial<CreateAdmissionNoticeDto>) {
+    const data: Record<string, unknown> = { ...dto };
+    if (dto.publishedAt) data.publishedAt = new Date(dto.publishedAt);
+    if (dto.effectiveAt) data.effectiveAt = new Date(dto.effectiveAt);
+    if (dto.expiresAt)   data.expiresAt   = new Date(dto.expiresAt);
+    return this.prisma.admissionNotice.update({ where: { id }, data });
+  }
+  async deleteNotice(id: string) {
+    return this.prisma.admissionNotice.delete({ where: { id } });
+  }
+
+  // ── Requirements ──────────────────────────────────────────────────
+  async getRequirements(level?: string, adminView = false) {
+    const where: Record<string, unknown> = adminView ? {} : { isPublished: true };
+    if (level) where.level = level;
+    return this.prisma.admissionRequirement.findMany({
+      where, orderBy: [{ level: "asc" }, { sortOrder: "asc" }],
+      include: { attachments: true },
+    });
+  }
+  async createRequirement(dto: CreateRequirementDto) {
+    return this.prisma.admissionRequirement.create({ data: dto });
+  }
+  async updateRequirement(id: string, dto: Partial<CreateRequirementDto>) {
+    return this.prisma.admissionRequirement.update({ where: { id }, data: dto });
+  }
+  async deleteRequirement(id: string) {
+    return this.prisma.admissionRequirement.delete({ where: { id } });
+  }
+
+  // ── Fees ──────────────────────────────────────────────────────────
+  async getFees(degreeType?: string, adminView = false) {
+    const where: Record<string, unknown> = adminView ? {} : { isPublished: true };
+    if (degreeType) where.degreeType = degreeType;
+    return this.prisma.admissionFeeStructure.findMany({
+      where, orderBy: [{ degreeType: "asc" }, { sortOrder: "asc" }],
+      include: { attachments: true },
+    });
+  }
+  async createFee(dto: CreateFeeDto) {
+    const data: Record<string, unknown> = { ...dto };
+    if (dto.effectiveDate) data.effectiveDate = new Date(dto.effectiveDate);
+    return this.prisma.admissionFeeStructure.create({ data: data as Parameters<typeof this.prisma.admissionFeeStructure.create>[0]["data"] });
+  }
+  async updateFee(id: string, dto: Partial<CreateFeeDto>) {
+    const data: Record<string, unknown> = { ...dto };
+    if (dto.effectiveDate) data.effectiveDate = new Date(dto.effectiveDate);
+    return this.prisma.admissionFeeStructure.update({ where: { id }, data });
+  }
+  async deleteFee(id: string) {
+    return this.prisma.admissionFeeStructure.delete({ where: { id } });
   }
 }

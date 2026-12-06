@@ -7,8 +7,7 @@ generator client {
 }
 
 datasource db {
-  provider  = "postgresql"
-  directUrl = env("DIRECT_DATABASE_URL")
+  provider = "postgresql"
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -959,4 +958,139 @@ model StudentSession {
   @@index([studentUserId])
   @@index([isActive, lastSeenAt])
   @@map("student_sessions")
+}
+
+// ─── ADMISSION CONTENT SYSTEM ───────────────────────────────────────────────
+
+// Undergraduate admission page content sections
+model AdmissionUGContent {
+  id          String   @id @default(cuid())
+  sectionKey  String   // e.g. "overview", "eligibility", "procedure", "test", "documents"
+  title       String
+  content     String   // rich text / markdown
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  attachments AdmissionDocument[]
+  @@index([isPublished, sortOrder])
+  @@map("admission_ug_content")
+}
+
+// Graduate program entries (MSc, MEngg, PhD etc)
+model AdmissionGradProgram {
+  id           String   @id @default(cuid())
+  programName  String   // "M.Sc. in CSE"
+  degreeType   String   // "masters" | "phd"
+  session      String?
+  overview     String?
+  qualifications String?
+  cgpaRequired String?
+  prerequisites String?
+  testInfo     String?
+  procedure    String?
+  documents    String?  // JSON string of required doc list
+  instructions String?
+  sortOrder    Int      @default(0)
+  isPublished  Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  attachments  AdmissionDocument[]
+  @@index([isPublished, sortOrder])
+  @@map("admission_grad_programs")
+}
+
+// Admission notices (separate from general notices)
+model AdmissionNotice {
+  id          String    @id @default(cuid())
+  title       String
+  category    String    @default("general") // general | ug | graduate | result | merit | fee
+  session     String?
+  description String?
+  content     String?
+  externalUrl String?
+  publishedAt DateTime  @default(now())
+  effectiveAt DateTime?
+  expiresAt   DateTime?
+  isPinned    Boolean   @default(false)
+  isPublished Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  attachments AdmissionDocument[]
+  @@index([isPublished, isPinned, publishedAt])
+  @@index([category, isPublished])
+  @@map("admission_notices")
+}
+
+// Admission requirements sections
+model AdmissionRequirement {
+  id          String   @id @default(cuid())
+  level       String   // "undergraduate" | "graduate"
+  heading     String
+  content     String   // rich text
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  attachments AdmissionDocument[]
+  @@index([level, isPublished, sortOrder])
+  @@map("admission_requirements")
+}
+
+// Tuition & fee structures
+model AdmissionFeeStructure {
+  id              String   @id @default(cuid())
+  programName     String
+  degreeType      String   // "undergraduate" | "masters" | "phd"
+  session         String?
+  admissionFee    String?
+  tuitionPerCredit String?
+  semesterFee     String?
+  registrationFee String?
+  examFee         String?
+  labFee          String?
+  otherFees       String?  // JSON: [{label, amount}]
+  totalEstimate   String?
+  scholarshipInfo String?
+  waiverInfo      String?
+  paymentInstructions String?
+  paymentMethods  String?
+  feePolicy       String?
+  notes           String?
+  effectiveDate   DateTime?
+  sortOrder       Int      @default(0)
+  isPublished     Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  attachments     AdmissionDocument[]
+  @@index([isPublished, degreeType])
+  @@map("admission_fee_structures")
+}
+
+// Shared document/attachment model for all admission content
+model AdmissionDocument {
+  id          String   @id @default(cuid())
+  title       String
+  fileUrl     String
+  fileType    String   @default("pdf")
+  fileSizeBytes Int?
+  sortOrder   Int      @default(0)
+  // Relations — only one will be set
+  ugContentId   String?
+  ugContent     AdmissionUGContent?    @relation(fields: [ugContentId],   references: [id], onDelete: Cascade)
+  gradProgramId String?
+  gradProgram   AdmissionGradProgram?  @relation(fields: [gradProgramId], references: [id], onDelete: Cascade)
+  noticeId      String?
+  notice        AdmissionNotice?       @relation(fields: [noticeId],      references: [id], onDelete: Cascade)
+  requirementId String?
+  requirement   AdmissionRequirement?  @relation(fields: [requirementId], references: [id], onDelete: Cascade)
+  feeId         String?
+  feeStructure  AdmissionFeeStructure? @relation(fields: [feeId],         references: [id], onDelete: Cascade)
+  uploadedAt    DateTime @default(now())
+  @@index([ugContentId])
+  @@index([gradProgramId])
+  @@index([noticeId])
+  @@index([requirementId])
+  @@index([feeId])
+  @@map("admission_documents")
 }

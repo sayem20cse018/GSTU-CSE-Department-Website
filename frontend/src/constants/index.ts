@@ -78,9 +78,9 @@ export const NAV_LINKS = [
     children: [
       { label: "Undergraduate Admission", href: "/admissions/undergraduate" },
       { label: "Graduate Admission",      href: "/admissions/graduate" },
-      { label: "Admission Notice",        href: "/notices?cat=admission" },
-      { label: "Admission Requirements",  href: "/admissions#requirements" },
-      { label: "Tuition & Fees",          href: "/admissions#fees" },
+      { label: "Admission Notice",        href: "/admissions/notice" },
+      { label: "Admission Requirements",  href: "/admissions/requirements" },
+      { label: "Tuition & Fees",          href: "/admissions/fees" },
     ],
   },
   {

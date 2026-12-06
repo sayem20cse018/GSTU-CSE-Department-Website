@@ -1,80 +1,139 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import SectionHero from '@/components/academics/SectionHero';
 
 export const metadata: Metadata = { title: 'Graduate Admission — GSTU CSE' };
+export const dynamic = 'force-dynamic';
 
-const PROGRAMS = [
-  { name:'MSc in CSE', duration:'2 Years', credits:'60', seats:'30', requirement:'BSc in CSE or equivalent with minimum CGPA 2.50' },
-  { name:'MPhil in CSE', duration:'2 Years', credits:'30', seats:'10', requirement:'BSc or MSc in CSE with minimum CGPA 2.75' },
-  { name:'PhD in CSE', duration:'3–5 Years', credits:'42', seats:'5', requirement:'MSc or MPhil in CSE, research proposal required' },
-];
+interface AttachmentItem { id: string; title: string; fileUrl: string; fileType: string }
+interface GradProgram {
+  id: string;
+  programName: string;
+  degreeType: string;
+  session?: string;
+  overview?: string;
+  qualifications?: string;
+  cgpaRequired?: string;
+  prerequisites?: string;
+  testInfo?: string;
+  procedure?: string;
+  documents?: string;
+  instructions?: string;
+  attachments: AttachmentItem[];
+}
 
-const DOCS = [
-  'Attested copies of all academic certificates and mark sheets',
-  'Copy of National ID card or passport',
-  'Recent passport-size photographs (4 copies)',
-  'Research proposal (for MPhil and PhD)',
-  'Experience certificate (if applicable)',
-  'NOC from employer (if in service)',
-  'Application fee payment receipt',
-];
+async function fetchGradPrograms(): Promise<GradProgram[]> {
+  try {
+    const api = process.env.BACKEND_URL ?? process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api';
+    const r = await fetch(`${api}/admission/content/grad`, {
+      next: { revalidate: 60 },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!r.ok) return [];
+    const d = (await r.json()) as { data?: GradProgram[] } | GradProgram[];
+    return Array.isArray(d) ? d : (d.data ?? []);
+  } catch {
+    return [];
+  }
+}
 
-export default function GraduateAdmissionPage() {
+const DEGREE_BADGE: Record<string, string> = {
+  masters: 'bg-violet-100 text-violet-700 border-violet-200',
+  phd:     'bg-emerald-100 text-emerald-700 border-emerald-200',
+};
+
+function InfoRow({ label, value }: { label: string; value?: string }) {
+  if (!value) return null;
+  return (
+    <div className="mb-4">
+      <h3 className="text-sm font-bold text-slate-700 mb-1">{label}</h3>
+      <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-line">{value}</p>
+    </div>
+  );
+}
+
+export default async function GraduateAdmissionPage() {
+  const programs = await fetchGradPrograms();
+
   return (
     <>
-      <SectionHero tag="Admissions" title="Graduate Admission"
-        description="Advanced programs for MSc, MPhil, and PhD in Computer Science and Engineering at GSTU."
-        breadcrumbs={[{label:'Home',href:'/'},{label:'Admissions',href:'/admissions'},{label:'Graduate'}]}/>
+      <SectionHero
+        tag="Admissions"
+        title="Graduate Admission"
+        description="MSc, MEngg, MPhil, and PhD programs in Computer Science and Engineering at GSTU."
+        icon="🎓"
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Admissions', href: '/admissions' },
+          { label: 'Graduate' },
+        ]}
+      />
 
       <div className="bg-white section-py">
-        <div className="container-custom max-w-4xl">
+        <div className="container-custom max-w-5xl">
+          {programs.length === 0 ? (
+            <div className="text-center py-20">
+              <div className="w-16 h-16 bg-violet-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-3xl">🎓</span>
+              </div>
+              <h2 className="text-xl font-semibold text-slate-700 mb-2">No information available yet</h2>
+              <p className="text-slate-500 text-sm">
+                Graduate admission information will appear here once published by the administration.
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-8">
+              {programs.map(prog => (
+                <div
+                  key={prog.id}
+                  id={prog.id}
+                  className="border border-slate-200 rounded-2xl overflow-hidden shadow-sm"
+                >
+                  <div className="px-6 py-5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center gap-3">
+                    <h2 className="text-lg font-bold text-slate-900 flex-1">{prog.programName}</h2>
+                    <span
+                      className={`text-xs font-bold px-3 py-1 rounded-full border ${DEGREE_BADGE[prog.degreeType] ?? 'bg-slate-100 text-slate-600 border-slate-200'}`}
+                    >
+                      {prog.degreeType.toUpperCase()}
+                    </span>
+                    {prog.session && (
+                      <span className="text-xs text-slate-500">Session: {prog.session}</span>
+                    )}
+                  </div>
 
-          {/* Programs */}
-          <section className="mb-12">
-            <h2 className="text-2xl font-bold text-slate-900 mb-6">Available Programs</h2>
-            <div className="space-y-4">
-              {PROGRAMS.map(p => (
-                <div key={p.name} className="border border-slate-200 rounded-2xl p-6 hover:border-green-300 hover:shadow-md transition">
-                  <div className="flex items-start justify-between gap-4 flex-wrap">
-                    <div>
-                      <h3 className="text-lg font-bold text-slate-900">{p.name}</h3>
-                      <p className="text-sm text-slate-500 mt-1">{p.requirement}</p>
-                    </div>
-                    <div className="flex gap-4 shrink-0">
-                      {[['Duration',p.duration],['Credits',p.credits],['Seats',p.seats]].map(([l,v]) => (
-                        <div key={l} className="text-center">
-                          <p className="text-sm font-black text-[#0b3d1f]">{v}</p>
-                          <p className="text-[10px] text-slate-400">{l}</p>
-                        </div>
+                  <div className="px-6 py-5 grid grid-cols-1 md:grid-cols-2 gap-x-10">
+                    <InfoRow label="Overview" value={prog.overview} />
+                    <InfoRow label="Eligibility / Qualifications" value={prog.qualifications} />
+                    <InfoRow label="Minimum CGPA Required" value={prog.cgpaRequired} />
+                    <InfoRow label="Prerequisites" value={prog.prerequisites} />
+                    <InfoRow label="Admission Test" value={prog.testInfo} />
+                    <InfoRow label="Application Procedure" value={prog.procedure} />
+                    <InfoRow label="Required Documents" value={prog.documents} />
+                    <InfoRow label="Special Instructions" value={prog.instructions} />
+                  </div>
+
+                  {prog.attachments.length > 0 && (
+                    <div className="px-6 pb-5 flex flex-wrap gap-3">
+                      {prog.attachments.map(att => (
+                        <a
+                          key={att.id}
+                          href={att.fileUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 text-blue-700 border border-blue-200 rounded-lg text-sm font-medium hover:bg-blue-100 transition"
+                        >
+                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                              d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                          </svg>
+                          {att.title}
+                        </a>
                       ))}
                     </div>
-                  </div>
+                  )}
                 </div>
               ))}
             </div>
-          </section>
-
-          {/* Documents */}
-          <section className="mb-10">
-            <h2 className="text-2xl font-bold text-slate-900 mb-4">Required Documents</h2>
-            <ul className="space-y-2">
-              {DOCS.map((d,i) => (
-                <li key={i} className="flex items-center gap-3 text-sm text-slate-600">
-                  <svg className="w-4 h-4 text-green-600 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"/>
-                  </svg>
-                  {d}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <div className="flex flex-wrap gap-3">
-            <a href="/notices?cat=admission" className="px-5 py-2.5 text-sm font-bold text-white rounded-xl transition hover:opacity-90"
-              style={{ background:'linear-gradient(135deg,#0b3d1f,#166534)' }}>Admission Notices</a>
-            <Link href="/contact" className="px-5 py-2.5 text-sm font-semibold text-slate-700 border border-slate-200 hover:border-green-400 rounded-xl transition">Contact Office</Link>
-          </div>
+          )}
         </div>
       </div>
     </>

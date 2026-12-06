@@ -1,5 +1,5 @@
 import {
-  Controller, Get, Post, Patch, Body, Param, Query, Req, UseGuards, HttpCode, HttpStatus,
+  Controller, Get, Post, Patch, Delete, Body, Param, Query, Req, UseGuards, HttpCode, HttpStatus,
 } from "@nestjs/common";
 import type { Request } from "express";
 import { ApiTags, ApiOperation, ApiBearerAuth } from "@nestjs/swagger";
@@ -9,6 +9,11 @@ import {
   SubmitApplicationDto,
   UpdateApplicationStatusDto,
   VerifyPaymentDto,
+  CreateUGContentDto,
+  CreateGradProgramDto,
+  CreateAdmissionNoticeDto,
+  CreateRequirementDto,
+  CreateFeeDto,
 } from "./admission.service";
 import { Public }                from "../../common/decorators/public.decorator";
 import { Roles }                 from "../../common/decorators/roles.decorator";
@@ -152,4 +157,110 @@ export class AdmissionController {
   async stats(@Query("session") session?: string) {
     return this.svc.getAdmissionStats(session);
   }
+
+  // ══════════════════════════════════════════════════════════════════
+  // CONTENT MANAGEMENT ROUTES — Admission Content System
+  // ══════════════════════════════════════════════════════════════════
+
+  // ── UG Content ────────────────────────────────────────────────────
+  @Public()
+  @Get("content/ug")
+  async getUGContent() { return this.svc.getUGContent(); }
+
+  @Post("content/ug")
+  @UseGuards(RolesGuard)
+  @Roles("editor")
+  async createUGContent(@Body() dto: CreateUGContentDto) { return this.svc.createUGContent(dto); }
+
+  @Patch("content/ug/:id")
+  @UseGuards(RolesGuard)
+  @Roles("editor")
+  async updateUGContent(@Param("id") id: string, @Body() dto: Partial<CreateUGContentDto>) { return this.svc.updateUGContent(id, dto); }
+
+  @Delete("content/ug/:id")
+  @UseGuards(RolesGuard)
+  @Roles("editor")
+  async deleteUGContent(@Param("id") id: string) { return this.svc.deleteUGContent(id); }
+
+  // ── Graduate Programs ─────────────────────────────────────────────
+  @Public()
+  @Get("content/grad")
+  async getGradPrograms() { return this.svc.getGradPrograms(); }
+
+  @Post("content/grad")
+  @UseGuards(RolesGuard)
+  @Roles("editor")
+  async createGradProgram(@Body() dto: CreateGradProgramDto) { return this.svc.createGradProgram(dto); }
+
+  @Patch("content/grad/:id")
+  @UseGuards(RolesGuard)
+  @Roles("editor")
+  async updateGradProgram(@Param("id") id: string, @Body() dto: Partial<CreateGradProgramDto>) { return this.svc.updateGradProgram(id, dto); }
+
+  @Delete("content/grad/:id")
+  @UseGuards(RolesGuard)
+  @Roles("editor")
+  async deleteGradProgram(@Param("id") id: string) { return this.svc.deleteGradProgram(id); }
+
+  // ── Admission Notices ─────────────────────────────────────────────
+  @Public()
+  @Get("notices")
+  async getNotices(@Query("category") category?: string, @Query("session") session?: string) {
+    return this.svc.getNotices({ category, session });
+  }
+
+  @Post("notices")
+  @UseGuards(RolesGuard)
+  @Roles("editor")
+  async createNotice(@Body() dto: CreateAdmissionNoticeDto) { return this.svc.createNotice(dto); }
+
+  @Patch("notices/:id")
+  @UseGuards(RolesGuard)
+  @Roles("editor")
+  async updateNotice(@Param("id") id: string, @Body() dto: Partial<CreateAdmissionNoticeDto>) { return this.svc.updateNotice(id, dto); }
+
+  @Delete("notices/:id")
+  @UseGuards(RolesGuard)
+  @Roles("editor")
+  async deleteNotice(@Param("id") id: string) { return this.svc.deleteNotice(id); }
+
+  // ── Requirements ──────────────────────────────────────────────────
+  @Public()
+  @Get("requirements")
+  async getRequirements(@Query("level") level?: string) { return this.svc.getRequirements(level); }
+
+  @Post("requirements")
+  @UseGuards(RolesGuard)
+  @Roles("editor")
+  async createRequirement(@Body() dto: CreateRequirementDto) { return this.svc.createRequirement(dto); }
+
+  @Patch("requirements/:id")
+  @UseGuards(RolesGuard)
+  @Roles("editor")
+  async updateRequirement(@Param("id") id: string, @Body() dto: Partial<CreateRequirementDto>) { return this.svc.updateRequirement(id, dto); }
+
+  @Delete("requirements/:id")
+  @UseGuards(RolesGuard)
+  @Roles("editor")
+  async deleteRequirement(@Param("id") id: string) { return this.svc.deleteRequirement(id); }
+
+  // ── Fee Structures ────────────────────────────────────────────────
+  @Public()
+  @Get("fees")
+  async getFees(@Query("degreeType") degreeType?: string) { return this.svc.getFees(degreeType); }
+
+  @Post("fees")
+  @UseGuards(RolesGuard)
+  @Roles("editor")
+  async createFee(@Body() dto: CreateFeeDto) { return this.svc.createFee(dto); }
+
+  @Patch("fees/:id")
+  @UseGuards(RolesGuard)
+  @Roles("editor")
+  async updateFee(@Param("id") id: string, @Body() dto: Partial<CreateFeeDto>) { return this.svc.updateFee(id, dto); }
+
+  @Delete("fees/:id")
+  @UseGuards(RolesGuard)
+  @Roles("editor")
+  async deleteFee(@Param("id") id: string) { return this.svc.deleteFee(id); }
 }
