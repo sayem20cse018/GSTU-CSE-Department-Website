@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono, Oswald, Montserrat, Noto_Sans_Bengali, Roboto_Slab } from 'next/font/google';
+import { Inter, JetBrains_Mono, Oswald, Montserrat, Roboto_Slab } from 'next/font/google';
 import { Suspense } from 'react';
 import './globals.css';
 import { AuthProvider }        from '@/context/AuthContext';
@@ -49,15 +49,7 @@ const robotoSlab = Roboto_Slab({
   preload: false,
 });
 
-// Noto Sans Bengali — auto-applied to all Bengali text via CSS unicode-range
-const notoSansBengali = Noto_Sans_Bengali({
-  variable: '--font-bengali',
-  subsets: ['bengali'],
-  display: 'swap',
-  weight: ['400', '500', '600', '700'],
-  preload: false,          // false — Vercel build network issue with Bengali font preload
-  adjustFontFallback: false,
-});
+// Noto Sans Bengali is loaded via browser system fonts to avoid Vercel build failures.
 
 export const metadata: Metadata = {
   title: {
@@ -90,7 +82,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="bn" className={`${inter.variable} ${jetbrainsMono.variable} ${oswald.variable} ${montserrat.variable} ${notoSansBengali.variable} ${robotoSlab.variable} scroll-smooth`}>
+    <html lang="bn" className={`${inter.variable} ${jetbrainsMono.variable} ${oswald.variable} ${montserrat.variable} ${robotoSlab.variable} scroll-smooth`}
+      style={{ ['--font-bengali' as string]: '"Noto Sans Bengali", "SolaimanLipi", sans-serif' }}>
       <body className="min-h-screen flex flex-col bg-white text-slate-900 antialiased"
         style={{ fontFamily: 'var(--font-inter), system-ui, -apple-system, sans-serif' }}>
         <AuthProvider>
