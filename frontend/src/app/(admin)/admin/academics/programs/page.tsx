@@ -11,7 +11,7 @@ import SearchInput from '@/components/admin/ui/SearchInput';
 import { adminGet, adminPost, adminPatch, adminDelete } from '@/lib/api/admin-fetch';
 import type { Program } from '@/lib/api/academics';
 
-const DEGREES = ['BSc','MSc','PhD'] as const;
+const DEGREES = ['BSc','MSc','MPhil','PhD'] as const;
 const EMPTY = { name:'', degree:'BSc' as typeof DEGREES[number], duration:'', totalCredits:0, description:'', objectives:'', eligibility:'', totalSeats:0, tuitionFee:'', isActive:true };
 
 export default function AdminProgramsPage() {
@@ -143,6 +143,7 @@ export default function AdminProgramsPage() {
                   <td className="px-5 py-4">
                     <div className="flex items-center justify-end gap-2">
                       <Button size="sm" variant="secondary" onClick={() => openEdit(p)}>Edit</Button>
+                      <Button size="sm" variant="secondary" onClick={() => { window.location.href = `/admin/academics/programs/sections?programId=${p.id}`; }}>Sections</Button>
                       <Button size="sm" variant="danger" onClick={() => remove(p)}>Delete</Button>
                     </div>
                   </td>

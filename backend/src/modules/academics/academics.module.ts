@@ -6,6 +6,8 @@ import {
   ResourcesController,
   LaboratoriesController,
   AcademicsStatsController,
+  ProgramSectionsController,
+  ProgramTermsController,
 } from './academics.controller';
 
 @Module({
@@ -15,6 +17,8 @@ import {
     ResourcesController,
     LaboratoriesController,
     AcademicsStatsController,
+    ProgramSectionsController,
+    ProgramTermsController,
   ],
   providers: [AcademicsService],
   exports: [AcademicsService],

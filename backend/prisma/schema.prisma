@@ -472,6 +472,8 @@ model Program {
   sortOrder            Int                         @default(0)
   admissionRequirements ProgramAdmissionRequirement[]
   careerOpportunities  ProgramCareerOpportunity[]
+  sections             ProgramSection[]
+  terms                ProgramTerm[]
   createdAt            DateTime                    @default(now())
   updatedAt            DateTime                    @updatedAt
 
@@ -502,6 +504,74 @@ model ProgramCareerOpportunity {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// ACADEMIC PROGRAM CONTENT — 10-section system per program
+// ─────────────────────────────────────────────────────────────────────────────
+
+// A content section belonging to a program (e.g. "Program Overview", "PEO", etc.)
+model ProgramSection {
+  id          String   @id @default(cuid())
+  programId   String
+  program     Program  @relation(fields: [programId], references: [id], onDelete: Cascade)
+  sectionKey  String   // overview | mission_vision | peo | plo | peo_mapping | curriculum_structure | courses | prerequisites | syllabus | regulations
+  title       String
+  content     String   @default("")   // rich text / markdown
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  attachments ProgramDocument[]
+  @@unique([programId, sectionKey])
+  @@index([programId, isPublished, sortOrder])
+  @@map("program_sections")
+}
+
+// Files/documents attached to a program section
+model ProgramDocument {
+  id          String         @id @default(cuid())
+  sectionId   String
+  section     ProgramSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  title       String
+  fileUrl     String
+  fileType    String         @default("pdf")
+  fileSizeBytes Int?
+  sortOrder   Int            @default(0)
+  uploadedAt  DateTime       @default(now())
+  @@index([sectionId])
+  @@map("program_documents")
+}
+
+// Academic term (semester/year/phase) for a program's curriculum
+model ProgramTerm {
+  id          String   @id @default(cuid())
+  programId   String
+  program     Program  @relation(fields: [programId], references: [id], onDelete: Cascade)
+  label       String   // "Year 1 Semester 1", "Research Phase I", "Semester 1", etc.
+  termKey     String   // "1_1", "1_2" ... for BSc; free text for grad
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  termCourses ProgramTermCourse[]
+  @@unique([programId, termKey])
+  @@index([programId, sortOrder])
+  @@map("program_terms")
+}
+
+// A course assigned to a specific program term (links to Course model)
+model ProgramTermCourse {
+  id          String      @id @default(cuid())
+  termId      String
+  term        ProgramTerm @relation(fields: [termId], references: [id], onDelete: Cascade)
+  courseId    String
+  course      Course      @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  category    String      @default("Major Theory") // Major Theory | Non-Major Theory | Major Lab | Non-Major Lab | Project | Thesis | Research | Seminar | Internship | Viva | Other
+  sortOrder   Int         @default(0)
+  @@unique([termId, courseId])
+  @@index([termId])
+  @@map("program_term_courses")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // ACADEMICS — Course
 // ─────────────────────────────────────────────────────────────────────────────
 model Course {
@@ -524,6 +594,7 @@ model Course {
   isActive         Boolean              @default(true)
   sortOrder        Int                  @default(0)
   schedule         CourseWeeklySchedule[]
+  termCourses      ProgramTermCourse[]
   createdAt        DateTime             @default(now())
   updatedAt        DateTime             @updatedAt
 

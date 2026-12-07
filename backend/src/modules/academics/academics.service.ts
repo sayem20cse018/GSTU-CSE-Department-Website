@@ -264,4 +264,76 @@ export class AcademicsService {
     ]);
     return { programs, courses, resources, labs };
   }
+
+  // ── Program Sections (10-section content system) ────────────────────────────
+  async getProgramSections(programId: string, adminView = false) {
+    return this.prisma.programSection.findMany({
+      where: { programId, ...(adminView ? {} : { isPublished: true }) },
+      orderBy: { sortOrder: 'asc' },
+      include: { attachments: { orderBy: { sortOrder: 'asc' } } },
+    });
+  }
+
+  async upsertProgramSection(programId: string, sectionKey: string, dto: {
+    title?: string; content?: string; sortOrder?: number; isPublished?: boolean;
+  }) {
+    return this.prisma.programSection.upsert({
+      where: { programId_sectionKey: { programId, sectionKey } },
+      create: { programId, sectionKey, title: dto.title ?? sectionKey, content: dto.content ?? '', sortOrder: dto.sortOrder ?? 0, isPublished: dto.isPublished ?? false },
+      update: { ...dto },
+      include: { attachments: true },
+    });
+  }
+
+  async deleteProgramSection(id: string) {
+    return this.prisma.programSection.delete({ where: { id } });
+  }
+
+  async addDocumentToSection(sectionId: string, dto: { title: string; fileUrl: string; fileType?: string; fileSizeBytes?: number; sortOrder?: number }) {
+    return this.prisma.programDocument.create({ data: { sectionId, ...dto } });
+  }
+
+  async deleteDocument(id: string) {
+    return this.prisma.programDocument.delete({ where: { id } });
+  }
+
+  // ── Program Terms (curriculum structure) ────────────────────────────────────
+  async getProgramTerms(programId: string, adminView = false) {
+    return this.prisma.programTerm.findMany({
+      where: { programId, ...(adminView ? {} : { isPublished: true }) },
+      orderBy: { sortOrder: 'asc' },
+      include: {
+        termCourses: {
+          orderBy: { sortOrder: 'asc' },
+          include: { course: { include: { schedule: true } } },
+        },
+      },
+    });
+  }
+
+  async upsertProgramTerm(programId: string, termKey: string, dto: { label: string; sortOrder?: number; isPublished?: boolean }) {
+    return this.prisma.programTerm.upsert({
+      where: { programId_termKey: { programId, termKey } },
+      create: { programId, termKey, label: dto.label, sortOrder: dto.sortOrder ?? 0, isPublished: dto.isPublished ?? true },
+      update: { label: dto.label, sortOrder: dto.sortOrder, isPublished: dto.isPublished },
+      include: { termCourses: { include: { course: true } } },
+    });
+  }
+
+  async deleteProgramTerm(id: string) {
+    return this.prisma.programTerm.delete({ where: { id } });
+  }
+
+  async addCourseToTerm(termId: string, courseId: string, category = 'Major Theory', sortOrder = 0) {
+    return this.prisma.programTermCourse.upsert({
+      where: { termId_courseId: { termId, courseId } },
+      create: { termId, courseId, category, sortOrder },
+      update: { category, sortOrder },
+      include: { course: true },
+    });
+  }
+
+  async removeCourseFromTerm(termId: string, courseId: string) {
+    return this.prisma.programTermCourse.delete({ where: { termId_courseId: { termId, courseId } } });
+  }
 }

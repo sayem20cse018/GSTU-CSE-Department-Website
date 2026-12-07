@@ -229,3 +229,93 @@ export class AcademicsStatsController {
   @ApiOperation({ summary: 'Get academics stats for homepage/dashboard' })
   getStats() { return this.svc.getStats(); }
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+//  PROGRAM SECTIONS — 10-section content system
+// ─────────────────────────────────────────────────────────────────────────────
+@ApiTags('Academics — Sections')
+@Controller('academics/programs/:programId/sections')
+export class ProgramSectionsController {
+  constructor(private readonly svc: AcademicsService, private readonly logger: ActivityLoggerService) {}
+
+  @Public() @Get()
+  @ApiOperation({ summary: 'Get published sections for a program' })
+  getSections(@Param('programId') programId: string, @Query('admin') admin?: string) {
+    return this.svc.getProgramSections(programId, admin === 'true');
+  }
+
+  @Post() @UseGuards(RolesGuard) @Roles('editor') @ApiBearerAuth()
+  @ApiOperation({ summary: '[Admin] Upsert a program section' })
+  async upsertSection(
+    @Param('programId') programId: string,
+    @Body() dto: { sectionKey: string; title?: string; content?: string; sortOrder?: number; isPublished?: boolean },
+    @CurrentUser() admin: Admin, @Req() req: Request,
+  ) {
+    const result = await this.svc.upsertProgramSection(programId, dto.sectionKey, dto);
+    void this.logger.log(admin.id, 'UPSERT_PROGRAM_SECTION', ip(req));
+    return result;
+  }
+
+  @Delete(':id') @UseGuards(RolesGuard) @Roles('editor') @ApiBearerAuth()
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async deleteSection(@Param('id') id: string, @CurrentUser() admin: Admin, @Req() req: Request) {
+    const result = await this.svc.deleteProgramSection(id);
+    void this.logger.log(admin.id, 'DELETE_PROGRAM_SECTION', ip(req));
+    return result;
+  }
+
+  @Post(':sectionId/documents') @UseGuards(RolesGuard) @Roles('editor') @ApiBearerAuth()
+  async addDocument(
+    @Param('sectionId') sectionId: string,
+    @Body() dto: { title: string; fileUrl: string; fileType?: string; fileSizeBytes?: number; sortOrder?: number },
+  ) { return this.svc.addDocumentToSection(sectionId, dto); }
+
+  @Delete(':sectionId/documents/:docId') @UseGuards(RolesGuard) @Roles('editor') @ApiBearerAuth()
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async deleteDocument(@Param('docId') docId: string) { return this.svc.deleteDocument(docId); }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+//  PROGRAM TERMS — curriculum structure
+// ─────────────────────────────────────────────────────────────────────────────
+@ApiTags('Academics — Terms')
+@Controller('academics/programs/:programId/terms')
+export class ProgramTermsController {
+  constructor(private readonly svc: AcademicsService, private readonly logger: ActivityLoggerService) {}
+
+  @Public() @Get()
+  async getTerms(@Param('programId') programId: string, @Query('admin') admin?: string) {
+    return this.svc.getProgramTerms(programId, admin === 'true');
+  }
+
+  @Post() @UseGuards(RolesGuard) @Roles('editor') @ApiBearerAuth()
+  async upsertTerm(
+    @Param('programId') programId: string,
+    @Body() dto: { termKey: string; label: string; sortOrder?: number; isPublished?: boolean },
+    @CurrentUser() admin: Admin, @Req() req: Request,
+  ) {
+    const result = await this.svc.upsertProgramTerm(programId, dto.termKey, dto);
+    void this.logger.log(admin.id, 'UPSERT_PROGRAM_TERM', ip(req));
+    return result;
+  }
+
+  @Delete(':id') @UseGuards(RolesGuard) @Roles('editor') @ApiBearerAuth()
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async deleteTerm(@Param('id') id: string, @CurrentUser() admin: Admin, @Req() req: Request) {
+    const result = await this.svc.deleteProgramTerm(id);
+    void this.logger.log(admin.id, 'DELETE_PROGRAM_TERM', ip(req));
+    return result;
+  }
+
+  @Post(':termId/courses') @UseGuards(RolesGuard) @Roles('editor') @ApiBearerAuth()
+  async addCourse(
+    @Param('termId') termId: string,
+    @Body() dto: { courseId: string; category?: string; sortOrder?: number },
+  ) { return this.svc.addCourseToTerm(termId, dto.courseId, dto.category, dto.sortOrder); }
+
+  @Delete(':termId/courses/:courseId') @UseGuards(RolesGuard) @Roles('editor') @ApiBearerAuth()
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async removeCourse(@Param('termId') termId: string, @Param('courseId') courseId: string) {
+    return this.svc.removeCourseFromTerm(termId, courseId);
+  }
+}
