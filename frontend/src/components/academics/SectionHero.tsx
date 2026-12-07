@@ -143,13 +143,8 @@ export default function SectionHero({
           </p>
         )}
 
-        {/* Title row */}
+        {/* Title row — no icon */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
-          {icon && (
-            <span style={{ fontSize: 'clamp(2.5rem, 6vw, 3.8rem)', lineHeight: 1,
-              filter: 'drop-shadow(0 0 12px rgba(34,197,94,0.5))' }}
-              aria-hidden="true">{icon}</span>
-          )}
           <h1 style={{
             fontFamily: RS, fontWeight: 800,
             fontSize: 'clamp(2rem, 5vw, 3.2rem)',

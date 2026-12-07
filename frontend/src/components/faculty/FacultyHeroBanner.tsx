@@ -15,7 +15,6 @@ export default function FacultyHeroBanner({
       tag="GSTU · Department of CSE"
       title={title}
       description={subtitle ?? 'Department of Computer Science and Engineering, GSTU'}
-      icon="👨‍🏫"
     />
   );
 }
