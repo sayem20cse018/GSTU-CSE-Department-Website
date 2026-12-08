@@ -4,5 +4,6 @@
   "buildCommand": "npm run build",
   "outputDirectory": ".next",
   "installCommand": "npm install",
+  "ignoreCommand": "exit 1",
   "regions": ["sin1"]
 }
