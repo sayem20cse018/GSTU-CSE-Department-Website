@@ -3,7 +3,7 @@
   "rootDirectory": "frontend",
   "buildCommand": "npm run build",
   "outputDirectory": ".next",
-  "installCommand": "npm install --ignore-scripts=false --fund=false",
+  "installCommand": "npm install --allow-scripts",
   "ignoreCommand": "exit 1",
   "regions": ["sin1"]
 }
